@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0P7wAGdsTHgQu9onHMRZlvtcnW4/Mp4u8RJ3o4JJMg=' 'sha256-p5YmTfy5lJaB4mHCoc9Ahm0N3nTXGoPTHoab/TOK2h8=' 'sha256-J2YOIsIlddRtMxUKbtXWNGbQmG6P8wiyRu5reFAkYwg=' 'sha256-aRC4lWI8KNgCUbRnsHMbC1W1dsNJLEQA2kCOW2+eJXI=' 'sha256-dMsQ5QTQ15T89fCI8BIEZ6JeP9nat0kgZofd2+EYVko=' 'sha256-gfQ7aks2QMy+BxM8LHDsrjxbgZhMU0UaK3/6pCXqjto=' 'sha256-aqxCTmK7AGkWuNy6QNOuFjg9vJx5tv57KC3qB8+X8J0=' 'sha256-B4Lg73SkYiU+ltf1kDlCtUS6I+NKyxPTX8jUVue1R+w='; style-src 'sha256-A5haRGqwg3kwKvPGAAd08RA5w2Kz3lYNyTZKpORx4dY='; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0P7wAGdsTHgQu9onHMRZlvtcnW4/Mp4u8RJ3o4JJMg=' 'sha256-p5YmTfy5lJaB4mHCoc9Ahm0N3nTXGoPTHoab/TOK2h8=' 'sha256-J2YOIsIlddRtMxUKbtXWNGbQmG6P8wiyRu5reFAkYwg=' 'sha256-aRC4lWI8KNgCUbRnsHMbC1W1dsNJLEQA2kCOW2+eJXI=' 'sha256-dMsQ5QTQ15T89fCI8BIEZ6JeP9nat0kgZofd2+EYVko=' 'sha256-3CgxCJXNl80LZROIjJm/QmWz4L/fm6JajrqwSUiMeok=' 'sha256-aqxCTmK7AGkWuNy6QNOuFjg9vJx5tv57KC3qB8+X8J0=' 'sha256-B4Lg73SkYiU+ltf1kDlCtUS6I+NKyxPTX8jUVue1R+w='; style-src 'sha256-8+6D4r4dBYxHQHlKlAmXv5yNrC7iUD3IBe41hUAW5as='; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>glitchKIT::</title>
   <style>
     :root{--bg:#08070d;--panel:#12101a;--ink:#f5f1ff;--muted:#958da8;--hot:#ff2aa1;--cyan:#49f6ff;--acid:#c6ff37;--line:#2c263b}
@@ -126,6 +126,8 @@
     @media(max-width:700px){.word-search-game,.paint-layout{grid-template-columns:minmax(0,1fr)}.paint-tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));align-items:center}}
     @media(max-width:520px){.sauce-rack,.layer-card{padding-inline:8px}.rack-controls label,.placement-controls label{flex-wrap:wrap}.rack-controls button{padding:7px 9px}.layer-card legend::before{width:23px}}
     .decorated-title{line-height:1.57}
+    .decorated-tagline{max-width:64rem;margin:.15rem 0 0;color:var(--ink);font-size:clamp(1rem,2.6vw,1.23rem);line-height:3.45;overflow-wrap:anywhere}
+    .tagline-readable{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
     .decorator-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #514563;border-radius:8px;background:#20172c;color:var(--ink);text-decoration:none}
     .decorator-link:hover{border-color:var(--cyan);color:var(--cyan)}
     .character-decorator{--pad:.9rem;--surface:#1c1627;--sunken:#0f0c17;--raised:#2b213b;--edge:#493958;--soft:#c5b6d2;--accent:var(--acid);--violet:#d4afff;--glyph:'DejaVu Sans','Segoe UI Symbol',sans-serif;min-width:0}
@@ -150,6 +152,7 @@
     .character-decorator .segmented button:hover{background:var(--raised);color:var(--ink);transform:none}
     .character-decorator .segmented button[aria-pressed=true]{background:var(--accent);color:#191e0c}
     .character-decorator .modes button{min-width:4.5rem}
+    .character-decorator .palette-mode{margin-bottom:.7rem}
     .character-decorator .quiet{background:var(--raised);border-color:var(--edge)}
     .character-decorator label{display:block;color:var(--soft);font-size:.86rem;font-weight:600}
     .character-decorator :is(input,select){min-height:2.45rem;min-width:0;width:100%;padding:.35rem .55rem;border:1px solid var(--edge);border-radius:.45rem;background:var(--sunken);color:var(--ink)}
@@ -176,6 +179,7 @@
     .character-decorator .selected-preview{display:grid;place-items:center;min-height:5rem;max-height:8rem;padding:.35rem;overflow:auto;white-space:pre;font:2rem/2.4 var(--glyph);color:var(--accent);border:1px solid var(--edge);border-radius:.5rem;background:radial-gradient(ellipse at 50% 85%,#3d2f49,#1e172c 77%)}
     .character-decorator .base-control{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin-top:.4rem}
     .character-decorator #decorate-baseInput{width:4.35rem}
+    .character-decorator #decorate-baseCode{overflow-wrap:anywhere}
     .character-decorator .stack-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-top:.8rem}
     .character-decorator .empty-stack{margin-top:.4rem}
     .character-decorator .mark-stack{margin:0;padding:0;max-height:15rem;overflow:auto;list-style:none}
@@ -187,19 +191,24 @@
     .character-decorator .stack-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.22rem}
     .character-decorator .stack-actions button{min-height:2rem;padding:.22rem .38rem}
     .character-decorator .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(8.25rem,.53fr);gap:.6rem;margin:.72rem 0}
+    .character-decorator .character-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:0}
     .character-decorator .palette-scroller{max-height:21rem;overflow:auto;padding:.28rem;margin-inline:-.28rem}
     .character-decorator .mark-table{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.1rem,1fr));gap:.35rem}
     .character-decorator .mark-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:3.65rem;padding:.08rem .14rem .2rem;background:var(--sunken);border:1px solid var(--edge);border-radius:.4rem}
     .character-decorator .mark-tile:hover:not(:disabled){background:var(--raised);border-color:var(--accent);color:var(--accent);transform:none}
     .character-decorator .mark-glyph{font:1.72rem/1.36 var(--glyph)}
+    .character-decorator .character-table .mark-glyph{font-family:inherit}
     .character-decorator .mark-tile .code{font-size:.73rem}
-    .character-decorator #decorate-noMarks{padding-block:.5rem}
+    .character-decorator :is(#decorate-noMarks,#decorate-noCharacters){padding-block:.5rem}
     .character-decorator .mark-detail{margin-top:.45rem;min-height:1.3em;color:var(--soft);font-size:.86rem}
     .character-decorator .output-panel{margin-top:.85rem}
     .character-decorator .output-panel .panel-head{flex-wrap:wrap}
     .character-decorator .output-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+    .character-decorator .row-spacing{display:inline-flex;align-items:center;gap:.3rem;padding-inline:.3rem}
+    .character-decorator .row-spacing input{min-height:0;width:auto}
     .character-decorator .output{min-height:4.2rem;max-height:25rem;overflow:auto;margin:0;padding:.45rem .7rem;border-radius:.45rem;border:1px solid var(--edge);background:var(--sunken);color:var(--accent);font:inherit;font-size:clamp(1.1rem,3vw,1.52rem);font-variant-ligatures:none;line-height:2;white-space:pre}
     .character-decorator .output.is-scene{line-height:1.65}
+    .character-decorator .output.tight-rows{line-height:1.08}
     .character-decorator :is(#decorate-sceneCopyHint,.copy-status){margin-top:.5rem}
     .character-decorator .copy-status{color:var(--accent);font-size:.88rem}
     .character-decorator .copy-field{min-height:7rem;margin-top:.55rem;white-space:pre}
@@ -211,6 +220,7 @@
   <header>
     <div class="tag">mozWORLD LABS // KURU CHECK</div>
     <h1 class="decorated-title" aria-label="glitchKIT::">g̭͝l̸i̵tc͢h͚KͯIͦTͯ::</h1>
+    <p class="decorated-tagline"><span aria-hidden="true">ẇ̗̜̣̖̣̆̀̄̃h̥̙̘̖̤̋̌̈̆̌@̝̟̤̣̥̃̊̀̃̆†̥̥̟̜̣̆̂̌̃̄ γ̟̣̣̖̥̄̈̇̃̄Ø̝̙̥̣̥͂́͂̂̆ű̜̖̤̩̞̋̆̂̆ $̖̝̩̞̥̋̀̇̆́Ξ̜̙̗̩̩̀́̆̌̆Ξ̘̝̞̜̝̀͂̃̂̃ !̙̟̜̙̥̃͂͂̊̃$̝̙̘̖̝̆́̇̄́ ẉ̟̝̙̗̆̈̌̌̊h̞̤̞̣̥̃͂͂͂̄@̝̥̤̟̟̂̄́̋̈†̜̟̖̜̥͂́̃̂̂ γ̩̖̗̣̥̆̌̋̀̆Ø̞̣̩̙̗̊̇̈̀̀ù̟̣̙̤̖̀́̈̂ 9̟̤̣̟̗́̃̆̃̄Ξ̩̥̝̖̙̋̇̀͂̋†̣̩̘̘̞̊̌̂̈̇</span><span class="tagline-readable">What you see is what you get</span></p>
   </header>
   <main>
     <section class="panel" aria-labelledby="wordTitle">
@@ -338,7 +348,7 @@ unknown potato in a hat</textarea>
       </div>
     </section>
 
-    <section id="characterDecorator" class="panel character-decorator" aria-labelledby="decoratorTitle" data-sample="g̭͝l̸i̵tc͢h͚KͯIͦTͯ">
+    <section id="characterDecorator" class="panel character-decorator" aria-labelledby="decoratorTitle" data-sample="g̭͝l̸i̵tc͢h͚KͯIͦTͯ" data-field-prefix="decorate-">
       <div class="decorator-intro">
         <div>
           <h2 id="decoratorTitle" tabindex="-1">CHARACTER DECORATOR</h2>
@@ -355,8 +365,8 @@ unknown potato in a hat</textarea>
           <div class="panel-head"><h3 id="decorate-editorTitle">Name</h3></div>
           <div class="panel-body">
             <div id="decorate-nameTools">
-              <label for="decorate-nameInput">ASCII text</label>
-              <input type="text" id="decorate-nameInput" maxlength="64" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="decorate-nameError">
+              <label for="decorate-nameInput">Base text</label>
+              <input type="text" id="decorate-nameInput" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="decorate-nameError">
               <p id="decorate-nameError" class="error" role="status"></p>
             </div>
             <form id="decorate-sceneTools" class="dimensions" hidden>
@@ -365,6 +375,7 @@ unknown potato in a hat</textarea>
               <button type="submit" class="quiet">Resize grid</button>
             </form>
             <p class="hint cell-hint" id="decorate-cellHint">Pick a character to decorate.</p>
+            <p id="decorate-sceneStatus" class="error" role="status" hidden></p>
             <div class="cell-scroller">
               <div id="decorate-cellGrid" class="cell-grid" role="group" aria-label="Characters in name" aria-describedby="decorate-cellHint"></div>
             </div>
@@ -375,8 +386,9 @@ unknown potato in a hat</textarea>
                   <h4 id="decorate-selectionLabel">Character 1</h4>
                   <div class="base-control">
                     <label for="decorate-baseInput">Base character</label>
-                    <input id="decorate-baseInput" type="text" maxlength="1" placeholder="Space" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="decorate-baseCode decorate-baseError">
+                    <input id="decorate-baseInput" type="text" placeholder="Space" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="decorate-baseCode decorate-baseError">
                     <span id="decorate-baseCode" class="code"></span>
+                    <button type="button" id="decorate-mirrorBase" class="quiet" aria-label="Mirror character">Mirror</button>
                   </div>
                   <p id="decorate-baseError" class="error" role="status"></p>
                 </div>
@@ -393,32 +405,60 @@ unknown potato in a hat</textarea>
 
         <div class="decorator-card">
           <div class="panel-head">
-            <h3>Mark table</h3>
+            <h3 id="decorate-tableTitle">Mark table</h3>
             <span id="decorate-markCount" class="code" aria-live="polite"></span>
+            <span id="decorate-characterCount" class="code" aria-live="polite" hidden></span>
           </div>
           <div class="panel-body">
-            <div class="segmented scopes" role="group" aria-label="Mark catalog">
-              <button type="button" data-scope="tower" aria-pressed="true">Zalgo towers</button>
-              <button type="button" data-scope="all" aria-pressed="false">All 112 marks</button>
+            <div class="segmented palette-mode" role="group" aria-label="Palette type">
+              <button type="button" data-palette="characters" aria-pressed="false">Characters</button>
+              <button type="button" data-palette="marks" aria-pressed="true">Combining marks</button>
             </div>
-            <div class="filters">
-              <label>Search marks <input type="search" id="decorate-markSearch" placeholder="Name or U+ code" autocomplete="off" spellcheck="false"></label>
-              <label>Position
-                <select id="decorate-markPosition">
-                  <option value="all">Any position</option>
-                  <option value="above">Above</option>
-                  <option value="below">Below</option>
-                  <option value="across">Across</option>
-                  <option value="bridge">Spans two</option>
-                  <option value="invisible">Invisible</option>
-                </select>
-              </label>
+            <div id="decorate-characterTools" hidden>
+              <div class="filters character-filters">
+                <label>Character set
+                  <select id="decorate-characterSet">
+                    <option value="drawing">Borders &amp; shading</option>
+                    <option value="ascii">Printable ASCII</option>
+                    <option value="shapes">Geometric shapes</option>
+                    <option value="arrows">Arrows</option>
+                    <option value="braille">Braille patterns</option>
+                    <option value="backwards">Backwards letters</option>
+                    <option value="emoji">Emoji</option>
+                  </select>
+                </label>
+                <label>Search characters <input type="search" id="decorate-characterSearch" placeholder="Name or U+ code" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <div class="palette-scroller">
+                <div id="decorate-characterTable" class="mark-table character-table" role="group" aria-label="Characters"></div>
+                <p id="decorate-noCharacters" class="hint" hidden>No characters match this search.</p>
+              </div>
+              <p id="decorate-characterDetail" class="mark-detail">Pick a character to put it in the selected cell.</p>
             </div>
-            <div class="palette-scroller">
-              <div id="decorate-markTable" class="mark-table" role="group" aria-label="Combining marks"></div>
-              <p id="decorate-noMarks" class="hint" hidden>No marks match these filters.</p>
+            <div id="decorate-markTools">
+              <div class="segmented scopes" role="group" aria-label="Mark catalog">
+                <button type="button" data-scope="tower" aria-pressed="true">Zalgo towers</button>
+                <button type="button" data-scope="all" aria-pressed="false">All 112 marks</button>
+              </div>
+              <div class="filters">
+                <label>Search marks <input type="search" id="decorate-markSearch" placeholder="Name or U+ code" autocomplete="off" spellcheck="false"></label>
+                <label>Position
+                  <select id="decorate-markPosition">
+                    <option value="all">Any position</option>
+                    <option value="above">Above</option>
+                    <option value="below">Below</option>
+                    <option value="across">Across</option>
+                    <option value="bridge">Spans two</option>
+                    <option value="invisible">Invisible</option>
+                  </select>
+                </label>
+              </div>
+              <div class="palette-scroller">
+                <div id="decorate-markTable" class="mark-table" role="group" aria-label="Combining marks"></div>
+                <p id="decorate-noMarks" class="hint" hidden>No marks match these filters.</p>
+              </div>
+              <p id="decorate-markDetail" class="mark-detail">Choose a mark to add it to the selected character.</p>
             </div>
-            <p id="decorate-markDetail" class="mark-detail">Choose a mark to add it to the selected character.</p>
           </div>
         </div>
       </div>
@@ -427,6 +467,7 @@ unknown potato in a hat</textarea>
         <div class="panel-head">
           <h3>Live output</h3>
           <div class="output-actions">
+            <label id="decorate-rowSpacing" class="row-spacing" hidden><input type="checkbox" id="decorate-tightRows"> Tight rows</label>
             <button type="button" id="decorate-useInput" class="quiet">Use as Known Input</button>
             <button type="button" id="decorate-copyOutput" class="acid">Copy text</button>
           </div>
@@ -2526,15 +2567,1112 @@ const COMBINING_MARKS = [
   ["036E", "Latin small letter v", "above", false],
   ["036F", "Latin small letter x", "above", false],
 ];
+// Character names from the Unicode Character Database, with a selected emoji set.
+const DECORATOR_CHARACTERS = {
+  drawing: [
+    ["─", "Box drawings light horizontal"],
+    ["│", "Box drawings light vertical"],
+    ["┌", "Box drawings light down and right"],
+    ["┐", "Box drawings light down and left"],
+    ["└", "Box drawings light up and right"],
+    ["┘", "Box drawings light up and left"],
+    ["┼", "Box drawings light vertical and horizontal"],
+    ["░", "Light shade"],
+    ["▒", "Medium shade"],
+    ["▓", "Dark shade"],
+    ["█", "Full block"],
+    ["▄", "Lower half block"],
+    ["▀", "Upper half block"],
+    ["▌", "Left half block"],
+    ["▐", "Right half block"],
+    ["═", "Box drawings double horizontal"],
+    ["║", "Box drawings double vertical"],
+    ["╔", "Box drawings double down and right"],
+    ["╗", "Box drawings double down and left"],
+    ["╚", "Box drawings double up and right"],
+    ["╝", "Box drawings double up and left"],
+    ["╭", "Box drawings light arc down and right"],
+    ["╮", "Box drawings light arc down and left"],
+    ["╰", "Box drawings light arc up and right"],
+    ["╯", "Box drawings light arc up and left"],
+    ["━", "Box drawings heavy horizontal"],
+    ["┃", "Box drawings heavy vertical"],
+    ["╋", "Box drawings heavy vertical and horizontal"],
+    ["┄", "Box drawings light triple dash horizontal"],
+    ["┅", "Box drawings heavy triple dash horizontal"],
+    ["┆", "Box drawings light triple dash vertical"],
+    ["┇", "Box drawings heavy triple dash vertical"],
+    ["┈", "Box drawings light quadruple dash horizontal"],
+    ["┉", "Box drawings heavy quadruple dash horizontal"],
+    ["┊", "Box drawings light quadruple dash vertical"],
+    ["┋", "Box drawings heavy quadruple dash vertical"],
+    ["┍", "Box drawings down light and right heavy"],
+    ["┎", "Box drawings down heavy and right light"],
+    ["┏", "Box drawings heavy down and right"],
+    ["┑", "Box drawings down light and left heavy"],
+    ["┒", "Box drawings down heavy and left light"],
+    ["┓", "Box drawings heavy down and left"],
+    ["┕", "Box drawings up light and right heavy"],
+    ["┖", "Box drawings up heavy and right light"],
+    ["┗", "Box drawings heavy up and right"],
+    ["┙", "Box drawings up light and left heavy"],
+    ["┚", "Box drawings up heavy and left light"],
+    ["┛", "Box drawings heavy up and left"],
+    ["├", "Box drawings light vertical and right"],
+    ["┝", "Box drawings vertical light and right heavy"],
+    ["┞", "Box drawings up heavy and right down light"],
+    ["┟", "Box drawings down heavy and right up light"],
+    ["┠", "Box drawings vertical heavy and right light"],
+    ["┡", "Box drawings down light and right up heavy"],
+    ["┢", "Box drawings up light and right down heavy"],
+    ["┣", "Box drawings heavy vertical and right"],
+    ["┤", "Box drawings light vertical and left"],
+    ["┥", "Box drawings vertical light and left heavy"],
+    ["┦", "Box drawings up heavy and left down light"],
+    ["┧", "Box drawings down heavy and left up light"],
+    ["┨", "Box drawings vertical heavy and left light"],
+    ["┩", "Box drawings down light and left up heavy"],
+    ["┪", "Box drawings up light and left down heavy"],
+    ["┫", "Box drawings heavy vertical and left"],
+    ["┬", "Box drawings light down and horizontal"],
+    ["┭", "Box drawings left heavy and right down light"],
+    ["┮", "Box drawings right heavy and left down light"],
+    ["┯", "Box drawings down light and horizontal heavy"],
+    ["┰", "Box drawings down heavy and horizontal light"],
+    ["┱", "Box drawings right light and left down heavy"],
+    ["┲", "Box drawings left light and right down heavy"],
+    ["┳", "Box drawings heavy down and horizontal"],
+    ["┴", "Box drawings light up and horizontal"],
+    ["┵", "Box drawings left heavy and right up light"],
+    ["┶", "Box drawings right heavy and left up light"],
+    ["┷", "Box drawings up light and horizontal heavy"],
+    ["┸", "Box drawings up heavy and horizontal light"],
+    ["┹", "Box drawings right light and left up heavy"],
+    ["┺", "Box drawings left light and right up heavy"],
+    ["┻", "Box drawings heavy up and horizontal"],
+    ["┽", "Box drawings left heavy and right vertical light"],
+    ["┾", "Box drawings right heavy and left vertical light"],
+    ["┿", "Box drawings vertical light and horizontal heavy"],
+    ["╀", "Box drawings up heavy and down horizontal light"],
+    ["╁", "Box drawings down heavy and up horizontal light"],
+    ["╂", "Box drawings vertical heavy and horizontal light"],
+    ["╃", "Box drawings left up heavy and right down light"],
+    ["╄", "Box drawings right up heavy and left down light"],
+    ["╅", "Box drawings left down heavy and right up light"],
+    ["╆", "Box drawings right down heavy and left up light"],
+    ["╇", "Box drawings down light and up horizontal heavy"],
+    ["╈", "Box drawings up light and down horizontal heavy"],
+    ["╉", "Box drawings right light and left vertical heavy"],
+    ["╊", "Box drawings left light and right vertical heavy"],
+    ["╌", "Box drawings light double dash horizontal"],
+    ["╍", "Box drawings heavy double dash horizontal"],
+    ["╎", "Box drawings light double dash vertical"],
+    ["╏", "Box drawings heavy double dash vertical"],
+    ["╒", "Box drawings down single and right double"],
+    ["╓", "Box drawings down double and right single"],
+    ["╕", "Box drawings down single and left double"],
+    ["╖", "Box drawings down double and left single"],
+    ["╘", "Box drawings up single and right double"],
+    ["╙", "Box drawings up double and right single"],
+    ["╛", "Box drawings up single and left double"],
+    ["╜", "Box drawings up double and left single"],
+    ["╞", "Box drawings vertical single and right double"],
+    ["╟", "Box drawings vertical double and right single"],
+    ["╠", "Box drawings double vertical and right"],
+    ["╡", "Box drawings vertical single and left double"],
+    ["╢", "Box drawings vertical double and left single"],
+    ["╣", "Box drawings double vertical and left"],
+    ["╤", "Box drawings down single and horizontal double"],
+    ["╥", "Box drawings down double and horizontal single"],
+    ["╦", "Box drawings double down and horizontal"],
+    ["╧", "Box drawings up single and horizontal double"],
+    ["╨", "Box drawings up double and horizontal single"],
+    ["╩", "Box drawings double up and horizontal"],
+    ["╪", "Box drawings vertical single and horizontal double"],
+    ["╫", "Box drawings vertical double and horizontal single"],
+    ["╬", "Box drawings double vertical and horizontal"],
+    ["╱", "Box drawings light diagonal upper right to lower left"],
+    ["╲", "Box drawings light diagonal upper left to lower right"],
+    ["╳", "Box drawings light diagonal cross"],
+    ["╴", "Box drawings light left"],
+    ["╵", "Box drawings light up"],
+    ["╶", "Box drawings light right"],
+    ["╷", "Box drawings light down"],
+    ["╸", "Box drawings heavy left"],
+    ["╹", "Box drawings heavy up"],
+    ["╺", "Box drawings heavy right"],
+    ["╻", "Box drawings heavy down"],
+    ["╼", "Box drawings light left and heavy right"],
+    ["╽", "Box drawings light up and heavy down"],
+    ["╾", "Box drawings heavy left and light right"],
+    ["╿", "Box drawings heavy up and light down"],
+    ["▁", "Lower one eighth block"],
+    ["▂", "Lower one quarter block"],
+    ["▃", "Lower three eighths block"],
+    ["▅", "Lower five eighths block"],
+    ["▆", "Lower three quarters block"],
+    ["▇", "Lower seven eighths block"],
+    ["▉", "Left seven eighths block"],
+    ["▊", "Left three quarters block"],
+    ["▋", "Left five eighths block"],
+    ["▍", "Left three eighths block"],
+    ["▎", "Left one quarter block"],
+    ["▏", "Left one eighth block"],
+    ["▔", "Upper one eighth block"],
+    ["▕", "Right one eighth block"],
+    ["▖", "Quadrant lower left"],
+    ["▗", "Quadrant lower right"],
+    ["▘", "Quadrant upper left"],
+    ["▙", "Quadrant upper left and lower left and lower right"],
+    ["▚", "Quadrant upper left and lower right"],
+    ["▛", "Quadrant upper left and upper right and lower left"],
+    ["▜", "Quadrant upper left and upper right and lower right"],
+    ["▝", "Quadrant upper right"],
+    ["▞", "Quadrant upper right and lower left"],
+    ["▟", "Quadrant upper right and lower left and lower right"],
+  ],
+  ascii: [
+    [" ", "Space"],
+    ["!", "Exclamation mark"],
+    ["\"", "Quotation mark"],
+    ["#", "Number sign"],
+    ["$", "Dollar sign"],
+    ["%", "Percent sign"],
+    ["&", "Ampersand"],
+    ["'", "Apostrophe"],
+    ["(", "Left parenthesis"],
+    [")", "Right parenthesis"],
+    ["*", "Asterisk"],
+    ["+", "Plus sign"],
+    [",", "Comma"],
+    ["-", "Hyphen-minus"],
+    [".", "Full stop"],
+    ["/", "Solidus"],
+    ["0", "Digit zero"],
+    ["1", "Digit one"],
+    ["2", "Digit two"],
+    ["3", "Digit three"],
+    ["4", "Digit four"],
+    ["5", "Digit five"],
+    ["6", "Digit six"],
+    ["7", "Digit seven"],
+    ["8", "Digit eight"],
+    ["9", "Digit nine"],
+    [":", "Colon"],
+    [";", "Semicolon"],
+    ["<", "Less-than sign"],
+    ["=", "Equals sign"],
+    [">", "Greater-than sign"],
+    ["?", "Question mark"],
+    ["@", "Commercial at"],
+    ["A", "Latin capital letter a"],
+    ["B", "Latin capital letter b"],
+    ["C", "Latin capital letter c"],
+    ["D", "Latin capital letter d"],
+    ["E", "Latin capital letter e"],
+    ["F", "Latin capital letter f"],
+    ["G", "Latin capital letter g"],
+    ["H", "Latin capital letter h"],
+    ["I", "Latin capital letter i"],
+    ["J", "Latin capital letter j"],
+    ["K", "Latin capital letter k"],
+    ["L", "Latin capital letter l"],
+    ["M", "Latin capital letter m"],
+    ["N", "Latin capital letter n"],
+    ["O", "Latin capital letter o"],
+    ["P", "Latin capital letter p"],
+    ["Q", "Latin capital letter q"],
+    ["R", "Latin capital letter r"],
+    ["S", "Latin capital letter s"],
+    ["T", "Latin capital letter t"],
+    ["U", "Latin capital letter u"],
+    ["V", "Latin capital letter v"],
+    ["W", "Latin capital letter w"],
+    ["X", "Latin capital letter x"],
+    ["Y", "Latin capital letter y"],
+    ["Z", "Latin capital letter z"],
+    ["[", "Left square bracket"],
+    ["\\", "Reverse solidus"],
+    ["]", "Right square bracket"],
+    ["^", "Circumflex accent"],
+    ["_", "Low line"],
+    ["`", "Grave accent"],
+    ["a", "Latin small letter a"],
+    ["b", "Latin small letter b"],
+    ["c", "Latin small letter c"],
+    ["d", "Latin small letter d"],
+    ["e", "Latin small letter e"],
+    ["f", "Latin small letter f"],
+    ["g", "Latin small letter g"],
+    ["h", "Latin small letter h"],
+    ["i", "Latin small letter i"],
+    ["j", "Latin small letter j"],
+    ["k", "Latin small letter k"],
+    ["l", "Latin small letter l"],
+    ["m", "Latin small letter m"],
+    ["n", "Latin small letter n"],
+    ["o", "Latin small letter o"],
+    ["p", "Latin small letter p"],
+    ["q", "Latin small letter q"],
+    ["r", "Latin small letter r"],
+    ["s", "Latin small letter s"],
+    ["t", "Latin small letter t"],
+    ["u", "Latin small letter u"],
+    ["v", "Latin small letter v"],
+    ["w", "Latin small letter w"],
+    ["x", "Latin small letter x"],
+    ["y", "Latin small letter y"],
+    ["z", "Latin small letter z"],
+    ["{", "Left curly bracket"],
+    ["|", "Vertical line"],
+    ["}", "Right curly bracket"],
+    ["~", "Tilde"],
+  ],
+  shapes: [
+    ["■", "Black square"],
+    ["□", "White square"],
+    ["▢", "White square with rounded corners"],
+    ["▣", "White square containing black small square"],
+    ["▤", "Square with horizontal fill"],
+    ["▥", "Square with vertical fill"],
+    ["▦", "Square with orthogonal crosshatch fill"],
+    ["▧", "Square with upper left to lower right fill"],
+    ["▨", "Square with upper right to lower left fill"],
+    ["▩", "Square with diagonal crosshatch fill"],
+    ["▪", "Black small square"],
+    ["▫", "White small square"],
+    ["▬", "Black rectangle"],
+    ["▭", "White rectangle"],
+    ["▮", "Black vertical rectangle"],
+    ["▯", "White vertical rectangle"],
+    ["▰", "Black parallelogram"],
+    ["▱", "White parallelogram"],
+    ["▲", "Black up-pointing triangle"],
+    ["△", "White up-pointing triangle"],
+    ["▴", "Black up-pointing small triangle"],
+    ["▵", "White up-pointing small triangle"],
+    ["▶", "Black right-pointing triangle"],
+    ["▷", "White right-pointing triangle"],
+    ["▸", "Black right-pointing small triangle"],
+    ["▹", "White right-pointing small triangle"],
+    ["►", "Black right-pointing pointer"],
+    ["▻", "White right-pointing pointer"],
+    ["▼", "Black down-pointing triangle"],
+    ["▽", "White down-pointing triangle"],
+    ["▾", "Black down-pointing small triangle"],
+    ["▿", "White down-pointing small triangle"],
+    ["◀", "Black left-pointing triangle"],
+    ["◁", "White left-pointing triangle"],
+    ["◂", "Black left-pointing small triangle"],
+    ["◃", "White left-pointing small triangle"],
+    ["◄", "Black left-pointing pointer"],
+    ["◅", "White left-pointing pointer"],
+    ["◆", "Black diamond"],
+    ["◇", "White diamond"],
+    ["◈", "White diamond containing black small diamond"],
+    ["◉", "Fisheye"],
+    ["◊", "Lozenge"],
+    ["○", "White circle"],
+    ["◌", "Dotted circle"],
+    ["◍", "Circle with vertical fill"],
+    ["◎", "Bullseye"],
+    ["●", "Black circle"],
+    ["◐", "Circle with left half black"],
+    ["◑", "Circle with right half black"],
+    ["◒", "Circle with lower half black"],
+    ["◓", "Circle with upper half black"],
+    ["◔", "Circle with upper right quadrant black"],
+    ["◕", "Circle with all but upper left quadrant black"],
+    ["◖", "Left half black circle"],
+    ["◗", "Right half black circle"],
+    ["◘", "Inverse bullet"],
+    ["◙", "Inverse white circle"],
+    ["◚", "Upper half inverse white circle"],
+    ["◛", "Lower half inverse white circle"],
+    ["◜", "Upper left quadrant circular arc"],
+    ["◝", "Upper right quadrant circular arc"],
+    ["◞", "Lower right quadrant circular arc"],
+    ["◟", "Lower left quadrant circular arc"],
+    ["◠", "Upper half circle"],
+    ["◡", "Lower half circle"],
+    ["◢", "Black lower right triangle"],
+    ["◣", "Black lower left triangle"],
+    ["◤", "Black upper left triangle"],
+    ["◥", "Black upper right triangle"],
+    ["◦", "White bullet"],
+    ["◧", "Square with left half black"],
+    ["◨", "Square with right half black"],
+    ["◩", "Square with upper left diagonal half black"],
+    ["◪", "Square with lower right diagonal half black"],
+    ["◫", "White square with vertical bisecting line"],
+    ["◬", "White up-pointing triangle with dot"],
+    ["◭", "Up-pointing triangle with left half black"],
+    ["◮", "Up-pointing triangle with right half black"],
+    ["◯", "Large circle"],
+    ["◰", "White square with upper left quadrant"],
+    ["◱", "White square with lower left quadrant"],
+    ["◲", "White square with lower right quadrant"],
+    ["◳", "White square with upper right quadrant"],
+    ["◴", "White circle with upper left quadrant"],
+    ["◵", "White circle with lower left quadrant"],
+    ["◶", "White circle with lower right quadrant"],
+    ["◷", "White circle with upper right quadrant"],
+    ["◸", "Upper left triangle"],
+    ["◹", "Upper right triangle"],
+    ["◺", "Lower left triangle"],
+    ["◻", "White medium square"],
+    ["◼", "Black medium square"],
+    ["◽", "White medium small square"],
+    ["◾", "Black medium small square"],
+    ["◿", "Lower right triangle"],
+  ],
+  arrows: [
+    ["←", "Leftwards arrow"],
+    ["↑", "Upwards arrow"],
+    ["→", "Rightwards arrow"],
+    ["↓", "Downwards arrow"],
+    ["↔", "Left right arrow"],
+    ["↕", "Up down arrow"],
+    ["↖", "North west arrow"],
+    ["↗", "North east arrow"],
+    ["↘", "South east arrow"],
+    ["↙", "South west arrow"],
+    ["↚", "Leftwards arrow with stroke"],
+    ["↛", "Rightwards arrow with stroke"],
+    ["↜", "Leftwards wave arrow"],
+    ["↝", "Rightwards wave arrow"],
+    ["↞", "Leftwards two headed arrow"],
+    ["↟", "Upwards two headed arrow"],
+    ["↠", "Rightwards two headed arrow"],
+    ["↡", "Downwards two headed arrow"],
+    ["↢", "Leftwards arrow with tail"],
+    ["↣", "Rightwards arrow with tail"],
+    ["↤", "Leftwards arrow from bar"],
+    ["↥", "Upwards arrow from bar"],
+    ["↦", "Rightwards arrow from bar"],
+    ["↧", "Downwards arrow from bar"],
+    ["↨", "Up down arrow with base"],
+    ["↩", "Leftwards arrow with hook"],
+    ["↪", "Rightwards arrow with hook"],
+    ["↫", "Leftwards arrow with loop"],
+    ["↬", "Rightwards arrow with loop"],
+    ["↭", "Left right wave arrow"],
+    ["↮", "Left right arrow with stroke"],
+    ["↯", "Downwards zigzag arrow"],
+    ["↰", "Upwards arrow with tip leftwards"],
+    ["↱", "Upwards arrow with tip rightwards"],
+    ["↲", "Downwards arrow with tip leftwards"],
+    ["↳", "Downwards arrow with tip rightwards"],
+    ["↴", "Rightwards arrow with corner downwards"],
+    ["↵", "Downwards arrow with corner leftwards"],
+    ["↶", "Anticlockwise top semicircle arrow"],
+    ["↷", "Clockwise top semicircle arrow"],
+    ["↸", "North west arrow to long bar"],
+    ["↹", "Leftwards arrow to bar over rightwards arrow to bar"],
+    ["↺", "Anticlockwise open circle arrow"],
+    ["↻", "Clockwise open circle arrow"],
+    ["↼", "Leftwards harpoon with barb upwards"],
+    ["↽", "Leftwards harpoon with barb downwards"],
+    ["↾", "Upwards harpoon with barb rightwards"],
+    ["↿", "Upwards harpoon with barb leftwards"],
+    ["⇀", "Rightwards harpoon with barb upwards"],
+    ["⇁", "Rightwards harpoon with barb downwards"],
+    ["⇂", "Downwards harpoon with barb rightwards"],
+    ["⇃", "Downwards harpoon with barb leftwards"],
+    ["⇄", "Rightwards arrow over leftwards arrow"],
+    ["⇅", "Upwards arrow leftwards of downwards arrow"],
+    ["⇆", "Leftwards arrow over rightwards arrow"],
+    ["⇇", "Leftwards paired arrows"],
+    ["⇈", "Upwards paired arrows"],
+    ["⇉", "Rightwards paired arrows"],
+    ["⇊", "Downwards paired arrows"],
+    ["⇋", "Leftwards harpoon over rightwards harpoon"],
+    ["⇌", "Rightwards harpoon over leftwards harpoon"],
+    ["⇍", "Leftwards double arrow with stroke"],
+    ["⇎", "Left right double arrow with stroke"],
+    ["⇏", "Rightwards double arrow with stroke"],
+    ["⇐", "Leftwards double arrow"],
+    ["⇑", "Upwards double arrow"],
+    ["⇒", "Rightwards double arrow"],
+    ["⇓", "Downwards double arrow"],
+    ["⇔", "Left right double arrow"],
+    ["⇕", "Up down double arrow"],
+    ["⇖", "North west double arrow"],
+    ["⇗", "North east double arrow"],
+    ["⇘", "South east double arrow"],
+    ["⇙", "South west double arrow"],
+    ["⇚", "Leftwards triple arrow"],
+    ["⇛", "Rightwards triple arrow"],
+    ["⇜", "Leftwards squiggle arrow"],
+    ["⇝", "Rightwards squiggle arrow"],
+    ["⇞", "Upwards arrow with double stroke"],
+    ["⇟", "Downwards arrow with double stroke"],
+    ["⇠", "Leftwards dashed arrow"],
+    ["⇡", "Upwards dashed arrow"],
+    ["⇢", "Rightwards dashed arrow"],
+    ["⇣", "Downwards dashed arrow"],
+    ["⇤", "Leftwards arrow to bar"],
+    ["⇥", "Rightwards arrow to bar"],
+    ["⇦", "Leftwards white arrow"],
+    ["⇧", "Upwards white arrow"],
+    ["⇨", "Rightwards white arrow"],
+    ["⇩", "Downwards white arrow"],
+    ["⇪", "Upwards white arrow from bar"],
+    ["⇫", "Upwards white arrow on pedestal"],
+    ["⇬", "Upwards white arrow on pedestal with horizontal bar"],
+    ["⇭", "Upwards white arrow on pedestal with vertical bar"],
+    ["⇮", "Upwards white double arrow"],
+    ["⇯", "Upwards white double arrow on pedestal"],
+    ["⇰", "Rightwards white arrow from wall"],
+    ["⇱", "North west arrow to corner"],
+    ["⇲", "South east arrow to corner"],
+    ["⇳", "Up down white arrow"],
+    ["⇴", "Right arrow with small circle"],
+    ["⇵", "Downwards arrow leftwards of upwards arrow"],
+    ["⇶", "Three rightwards arrows"],
+    ["⇷", "Leftwards arrow with vertical stroke"],
+    ["⇸", "Rightwards arrow with vertical stroke"],
+    ["⇹", "Left right arrow with vertical stroke"],
+    ["⇺", "Leftwards arrow with double vertical stroke"],
+    ["⇻", "Rightwards arrow with double vertical stroke"],
+    ["⇼", "Left right arrow with double vertical stroke"],
+    ["⇽", "Leftwards open-headed arrow"],
+    ["⇾", "Rightwards open-headed arrow"],
+    ["⇿", "Left right open-headed arrow"],
+  ],
+  braille: [
+    ["⠀", "Braille pattern blank"],
+    ["⠁", "Braille pattern dots-1"],
+    ["⠂", "Braille pattern dots-2"],
+    ["⠃", "Braille pattern dots-12"],
+    ["⠄", "Braille pattern dots-3"],
+    ["⠅", "Braille pattern dots-13"],
+    ["⠆", "Braille pattern dots-23"],
+    ["⠇", "Braille pattern dots-123"],
+    ["⠈", "Braille pattern dots-4"],
+    ["⠉", "Braille pattern dots-14"],
+    ["⠊", "Braille pattern dots-24"],
+    ["⠋", "Braille pattern dots-124"],
+    ["⠌", "Braille pattern dots-34"],
+    ["⠍", "Braille pattern dots-134"],
+    ["⠎", "Braille pattern dots-234"],
+    ["⠏", "Braille pattern dots-1234"],
+    ["⠐", "Braille pattern dots-5"],
+    ["⠑", "Braille pattern dots-15"],
+    ["⠒", "Braille pattern dots-25"],
+    ["⠓", "Braille pattern dots-125"],
+    ["⠔", "Braille pattern dots-35"],
+    ["⠕", "Braille pattern dots-135"],
+    ["⠖", "Braille pattern dots-235"],
+    ["⠗", "Braille pattern dots-1235"],
+    ["⠘", "Braille pattern dots-45"],
+    ["⠙", "Braille pattern dots-145"],
+    ["⠚", "Braille pattern dots-245"],
+    ["⠛", "Braille pattern dots-1245"],
+    ["⠜", "Braille pattern dots-345"],
+    ["⠝", "Braille pattern dots-1345"],
+    ["⠞", "Braille pattern dots-2345"],
+    ["⠟", "Braille pattern dots-12345"],
+    ["⠠", "Braille pattern dots-6"],
+    ["⠡", "Braille pattern dots-16"],
+    ["⠢", "Braille pattern dots-26"],
+    ["⠣", "Braille pattern dots-126"],
+    ["⠤", "Braille pattern dots-36"],
+    ["⠥", "Braille pattern dots-136"],
+    ["⠦", "Braille pattern dots-236"],
+    ["⠧", "Braille pattern dots-1236"],
+    ["⠨", "Braille pattern dots-46"],
+    ["⠩", "Braille pattern dots-146"],
+    ["⠪", "Braille pattern dots-246"],
+    ["⠫", "Braille pattern dots-1246"],
+    ["⠬", "Braille pattern dots-346"],
+    ["⠭", "Braille pattern dots-1346"],
+    ["⠮", "Braille pattern dots-2346"],
+    ["⠯", "Braille pattern dots-12346"],
+    ["⠰", "Braille pattern dots-56"],
+    ["⠱", "Braille pattern dots-156"],
+    ["⠲", "Braille pattern dots-256"],
+    ["⠳", "Braille pattern dots-1256"],
+    ["⠴", "Braille pattern dots-356"],
+    ["⠵", "Braille pattern dots-1356"],
+    ["⠶", "Braille pattern dots-2356"],
+    ["⠷", "Braille pattern dots-12356"],
+    ["⠸", "Braille pattern dots-456"],
+    ["⠹", "Braille pattern dots-1456"],
+    ["⠺", "Braille pattern dots-2456"],
+    ["⠻", "Braille pattern dots-12456"],
+    ["⠼", "Braille pattern dots-3456"],
+    ["⠽", "Braille pattern dots-13456"],
+    ["⠾", "Braille pattern dots-23456"],
+    ["⠿", "Braille pattern dots-123456"],
+    ["⡀", "Braille pattern dots-7"],
+    ["⡁", "Braille pattern dots-17"],
+    ["⡂", "Braille pattern dots-27"],
+    ["⡃", "Braille pattern dots-127"],
+    ["⡄", "Braille pattern dots-37"],
+    ["⡅", "Braille pattern dots-137"],
+    ["⡆", "Braille pattern dots-237"],
+    ["⡇", "Braille pattern dots-1237"],
+    ["⡈", "Braille pattern dots-47"],
+    ["⡉", "Braille pattern dots-147"],
+    ["⡊", "Braille pattern dots-247"],
+    ["⡋", "Braille pattern dots-1247"],
+    ["⡌", "Braille pattern dots-347"],
+    ["⡍", "Braille pattern dots-1347"],
+    ["⡎", "Braille pattern dots-2347"],
+    ["⡏", "Braille pattern dots-12347"],
+    ["⡐", "Braille pattern dots-57"],
+    ["⡑", "Braille pattern dots-157"],
+    ["⡒", "Braille pattern dots-257"],
+    ["⡓", "Braille pattern dots-1257"],
+    ["⡔", "Braille pattern dots-357"],
+    ["⡕", "Braille pattern dots-1357"],
+    ["⡖", "Braille pattern dots-2357"],
+    ["⡗", "Braille pattern dots-12357"],
+    ["⡘", "Braille pattern dots-457"],
+    ["⡙", "Braille pattern dots-1457"],
+    ["⡚", "Braille pattern dots-2457"],
+    ["⡛", "Braille pattern dots-12457"],
+    ["⡜", "Braille pattern dots-3457"],
+    ["⡝", "Braille pattern dots-13457"],
+    ["⡞", "Braille pattern dots-23457"],
+    ["⡟", "Braille pattern dots-123457"],
+    ["⡠", "Braille pattern dots-67"],
+    ["⡡", "Braille pattern dots-167"],
+    ["⡢", "Braille pattern dots-267"],
+    ["⡣", "Braille pattern dots-1267"],
+    ["⡤", "Braille pattern dots-367"],
+    ["⡥", "Braille pattern dots-1367"],
+    ["⡦", "Braille pattern dots-2367"],
+    ["⡧", "Braille pattern dots-12367"],
+    ["⡨", "Braille pattern dots-467"],
+    ["⡩", "Braille pattern dots-1467"],
+    ["⡪", "Braille pattern dots-2467"],
+    ["⡫", "Braille pattern dots-12467"],
+    ["⡬", "Braille pattern dots-3467"],
+    ["⡭", "Braille pattern dots-13467"],
+    ["⡮", "Braille pattern dots-23467"],
+    ["⡯", "Braille pattern dots-123467"],
+    ["⡰", "Braille pattern dots-567"],
+    ["⡱", "Braille pattern dots-1567"],
+    ["⡲", "Braille pattern dots-2567"],
+    ["⡳", "Braille pattern dots-12567"],
+    ["⡴", "Braille pattern dots-3567"],
+    ["⡵", "Braille pattern dots-13567"],
+    ["⡶", "Braille pattern dots-23567"],
+    ["⡷", "Braille pattern dots-123567"],
+    ["⡸", "Braille pattern dots-4567"],
+    ["⡹", "Braille pattern dots-14567"],
+    ["⡺", "Braille pattern dots-24567"],
+    ["⡻", "Braille pattern dots-124567"],
+    ["⡼", "Braille pattern dots-34567"],
+    ["⡽", "Braille pattern dots-134567"],
+    ["⡾", "Braille pattern dots-234567"],
+    ["⡿", "Braille pattern dots-1234567"],
+    ["⢀", "Braille pattern dots-8"],
+    ["⢁", "Braille pattern dots-18"],
+    ["⢂", "Braille pattern dots-28"],
+    ["⢃", "Braille pattern dots-128"],
+    ["⢄", "Braille pattern dots-38"],
+    ["⢅", "Braille pattern dots-138"],
+    ["⢆", "Braille pattern dots-238"],
+    ["⢇", "Braille pattern dots-1238"],
+    ["⢈", "Braille pattern dots-48"],
+    ["⢉", "Braille pattern dots-148"],
+    ["⢊", "Braille pattern dots-248"],
+    ["⢋", "Braille pattern dots-1248"],
+    ["⢌", "Braille pattern dots-348"],
+    ["⢍", "Braille pattern dots-1348"],
+    ["⢎", "Braille pattern dots-2348"],
+    ["⢏", "Braille pattern dots-12348"],
+    ["⢐", "Braille pattern dots-58"],
+    ["⢑", "Braille pattern dots-158"],
+    ["⢒", "Braille pattern dots-258"],
+    ["⢓", "Braille pattern dots-1258"],
+    ["⢔", "Braille pattern dots-358"],
+    ["⢕", "Braille pattern dots-1358"],
+    ["⢖", "Braille pattern dots-2358"],
+    ["⢗", "Braille pattern dots-12358"],
+    ["⢘", "Braille pattern dots-458"],
+    ["⢙", "Braille pattern dots-1458"],
+    ["⢚", "Braille pattern dots-2458"],
+    ["⢛", "Braille pattern dots-12458"],
+    ["⢜", "Braille pattern dots-3458"],
+    ["⢝", "Braille pattern dots-13458"],
+    ["⢞", "Braille pattern dots-23458"],
+    ["⢟", "Braille pattern dots-123458"],
+    ["⢠", "Braille pattern dots-68"],
+    ["⢡", "Braille pattern dots-168"],
+    ["⢢", "Braille pattern dots-268"],
+    ["⢣", "Braille pattern dots-1268"],
+    ["⢤", "Braille pattern dots-368"],
+    ["⢥", "Braille pattern dots-1368"],
+    ["⢦", "Braille pattern dots-2368"],
+    ["⢧", "Braille pattern dots-12368"],
+    ["⢨", "Braille pattern dots-468"],
+    ["⢩", "Braille pattern dots-1468"],
+    ["⢪", "Braille pattern dots-2468"],
+    ["⢫", "Braille pattern dots-12468"],
+    ["⢬", "Braille pattern dots-3468"],
+    ["⢭", "Braille pattern dots-13468"],
+    ["⢮", "Braille pattern dots-23468"],
+    ["⢯", "Braille pattern dots-123468"],
+    ["⢰", "Braille pattern dots-568"],
+    ["⢱", "Braille pattern dots-1568"],
+    ["⢲", "Braille pattern dots-2568"],
+    ["⢳", "Braille pattern dots-12568"],
+    ["⢴", "Braille pattern dots-3568"],
+    ["⢵", "Braille pattern dots-13568"],
+    ["⢶", "Braille pattern dots-23568"],
+    ["⢷", "Braille pattern dots-123568"],
+    ["⢸", "Braille pattern dots-4568"],
+    ["⢹", "Braille pattern dots-14568"],
+    ["⢺", "Braille pattern dots-24568"],
+    ["⢻", "Braille pattern dots-124568"],
+    ["⢼", "Braille pattern dots-34568"],
+    ["⢽", "Braille pattern dots-134568"],
+    ["⢾", "Braille pattern dots-234568"],
+    ["⢿", "Braille pattern dots-1234568"],
+    ["⣀", "Braille pattern dots-78"],
+    ["⣁", "Braille pattern dots-178"],
+    ["⣂", "Braille pattern dots-278"],
+    ["⣃", "Braille pattern dots-1278"],
+    ["⣄", "Braille pattern dots-378"],
+    ["⣅", "Braille pattern dots-1378"],
+    ["⣆", "Braille pattern dots-2378"],
+    ["⣇", "Braille pattern dots-12378"],
+    ["⣈", "Braille pattern dots-478"],
+    ["⣉", "Braille pattern dots-1478"],
+    ["⣊", "Braille pattern dots-2478"],
+    ["⣋", "Braille pattern dots-12478"],
+    ["⣌", "Braille pattern dots-3478"],
+    ["⣍", "Braille pattern dots-13478"],
+    ["⣎", "Braille pattern dots-23478"],
+    ["⣏", "Braille pattern dots-123478"],
+    ["⣐", "Braille pattern dots-578"],
+    ["⣑", "Braille pattern dots-1578"],
+    ["⣒", "Braille pattern dots-2578"],
+    ["⣓", "Braille pattern dots-12578"],
+    ["⣔", "Braille pattern dots-3578"],
+    ["⣕", "Braille pattern dots-13578"],
+    ["⣖", "Braille pattern dots-23578"],
+    ["⣗", "Braille pattern dots-123578"],
+    ["⣘", "Braille pattern dots-4578"],
+    ["⣙", "Braille pattern dots-14578"],
+    ["⣚", "Braille pattern dots-24578"],
+    ["⣛", "Braille pattern dots-124578"],
+    ["⣜", "Braille pattern dots-34578"],
+    ["⣝", "Braille pattern dots-134578"],
+    ["⣞", "Braille pattern dots-234578"],
+    ["⣟", "Braille pattern dots-1234578"],
+    ["⣠", "Braille pattern dots-678"],
+    ["⣡", "Braille pattern dots-1678"],
+    ["⣢", "Braille pattern dots-2678"],
+    ["⣣", "Braille pattern dots-12678"],
+    ["⣤", "Braille pattern dots-3678"],
+    ["⣥", "Braille pattern dots-13678"],
+    ["⣦", "Braille pattern dots-23678"],
+    ["⣧", "Braille pattern dots-123678"],
+    ["⣨", "Braille pattern dots-4678"],
+    ["⣩", "Braille pattern dots-14678"],
+    ["⣪", "Braille pattern dots-24678"],
+    ["⣫", "Braille pattern dots-124678"],
+    ["⣬", "Braille pattern dots-34678"],
+    ["⣭", "Braille pattern dots-134678"],
+    ["⣮", "Braille pattern dots-234678"],
+    ["⣯", "Braille pattern dots-1234678"],
+    ["⣰", "Braille pattern dots-5678"],
+    ["⣱", "Braille pattern dots-15678"],
+    ["⣲", "Braille pattern dots-25678"],
+    ["⣳", "Braille pattern dots-125678"],
+    ["⣴", "Braille pattern dots-35678"],
+    ["⣵", "Braille pattern dots-135678"],
+    ["⣶", "Braille pattern dots-235678"],
+    ["⣷", "Braille pattern dots-1235678"],
+    ["⣸", "Braille pattern dots-45678"],
+    ["⣹", "Braille pattern dots-145678"],
+    ["⣺", "Braille pattern dots-245678"],
+    ["⣻", "Braille pattern dots-1245678"],
+    ["⣼", "Braille pattern dots-345678"],
+    ["⣽", "Braille pattern dots-1345678"],
+    ["⣾", "Braille pattern dots-2345678"],
+    ["⣿", "Braille pattern dots-12345678"],
+  ],
+  backwards: [
+    ["ꓭ", "Backwards B"],
+    ["Ɔ", "Backwards C"],
+    ["ᗡ", "Backwards D"],
+    ["Ǝ", "Backwards E"],
+    ["ꟻ", "Backwards F"],
+    ["ꓘ", "Backwards K"],
+    ["⅃", "Backwards L"],
+    ["И", "Backwards N"],
+    ["ꟼ", "Backwards P"],
+    ["Я", "Backwards R"],
+    ["Ƨ", "Backwards S"],
+    ["ɔ", "Backwards c"],
+    ["ɘ", "Backwards e"],
+    ["ƨ", "Backwards s"],
+  ],
+  emoji: [
+    ["😀", "Grinning face"],
+    ["😂", "Laughing face"],
+    ["🙂", "Smile"],
+    ["😉", "Wink"],
+    ["😎", "Sunglasses"],
+    ["😍", "Heart eyes"],
+    ["🤩", "Star eyes"],
+    ["🤔", "Thinking face"],
+    ["😵‍💫", "Dizzy face"],
+    ["😈", "Devil"],
+    ["👻", "Ghost"],
+    ["💀", "Skull"],
+    ["👽", "Alien"],
+    ["👾", "Space invader"],
+    ["🤖", "Robot"],
+    ["🎃", "Pumpkin"],
+    ["❤️", "Red heart"],
+    ["💜", "Purple heart"],
+    ["🖤", "Black heart"],
+    ["💔", "Broken heart"],
+    ["✨", "Sparkles"],
+    ["⭐", "Star"],
+    ["🌟", "Glowing star"],
+    ["🔥", "Fire"],
+    ["⚡", "Lightning"],
+    ["💥", "Collision"],
+    ["🌀", "Spiral"],
+    ["🌈", "Rainbow"],
+    ["☀️", "Sun"],
+    ["☁️", "Cloud"],
+    ["🌧️", "Rain cloud"],
+    ["❄️", "Snowflake"],
+    ["🌊", "Wave"],
+    ["🌑", "New moon"],
+    ["🌒", "Waxing crescent moon"],
+    ["🌓", "First quarter moon"],
+    ["🌔", "Waxing gibbous moon"],
+    ["🌕", "Full moon"],
+    ["🌖", "Waning gibbous moon"],
+    ["🌗", "Last quarter moon"],
+    ["🌘", "Waning crescent moon"],
+    ["🌍", "Earth"],
+    ["🪐", "Ringed planet"],
+    ["☄️", "Comet"],
+    ["🚀", "Rocket"],
+    ["🛸", "Flying saucer"],
+    ["👩‍🚀", "Astronaut"],
+    ["🐈", "Cat"],
+    ["🐈‍⬛", "Black cat"],
+    ["🐕", "Dog"],
+    ["🦊", "Fox"],
+    ["🦇", "Bat"],
+    ["🕷️", "Spider"],
+    ["🐝", "Bee"],
+    ["🦋", "Butterfly"],
+    ["🌵", "Cactus"],
+    ["🌲", "Pine tree"],
+    ["🌴", "Palm tree"],
+    ["🌻", "Sunflower"],
+    ["🌷", "Tulip"],
+    ["🍄", "Mushroom"],
+    ["🪨", "Rock"],
+    ["🏔️", "Snowy mountain"],
+    ["🏠", "House"],
+    ["🏰", "Castle"],
+    ["🎨", "Paint palette"],
+    ["🎮", "Game controller"],
+    ["💎", "Gem"],
+    ["🍕", "Pizza"],
+    ["🍩", "Doughnut"],
+    ["🍇", "Grapes"],
+    ["🧋", "Bubble tea"],
+    ["☕", "Coffee"],
+    ["🎵", "Music note"],
+    ["👉", "Point right"],
+    ["👈", "Point left"],
+    ["👉🏽", "Point right with medium skin tone"],
+    ["👈🏽", "Point left with medium skin tone"],
+    ["🤜", "Right fist"],
+    ["🤛", "Left fist"],
+    ["🫸", "Right pushing hand"],
+    ["🫷", "Left pushing hand"],
+    ["👍", "Thumbs up"],
+    ["👏", "Clap"],
+    ["🚶", "Walking person"],
+    ["🚶‍➡️", "Walking right"],
+    ["🏃", "Running person"],
+    ["🏃‍➡️", "Running right"],
+    ["🏳️‍🌈", "Rainbow flag"],
+    ["🏴‍☠️", "Pirate flag"],
+    ["🎉", "Party popper"],
+  ],
+};
+
+// Horizontal counterparts, stored once per pair.
+const DECORATOR_MIRRORS = [
+  ["(", ")"],
+  ["/", "\\"],
+  ["<", ">"],
+  ["B", "ꓭ"],
+  ["C", "Ɔ"],
+  ["D", "ᗡ"],
+  ["E", "Ǝ"],
+  ["F", "ꟻ"],
+  ["K", "ꓘ"],
+  ["L", "⅃"],
+  ["N", "И"],
+  ["P", "ꟼ"],
+  ["R", "Я"],
+  ["S", "Ƨ"],
+  ["[", "]"],
+  ["b", "d"],
+  ["c", "ɔ"],
+  ["e", "ɘ"],
+  ["p", "q"],
+  ["s", "ƨ"],
+  ["{", "}"],
+  ["←", "→"],
+  ["↖", "↗"],
+  ["↘", "↙"],
+  ["↚", "↛"],
+  ["↜", "↝"],
+  ["↞", "↠"],
+  ["↢", "↣"],
+  ["↤", "↦"],
+  ["↩", "↪"],
+  ["↫", "↬"],
+  ["↰", "↱"],
+  ["↲", "↳"],
+  ["↶", "↷"],
+  ["↺", "↻"],
+  ["↼", "⇀"],
+  ["↽", "⇁"],
+  ["↾", "↿"],
+  ["⇂", "⇃"],
+  ["⇄", "⇆"],
+  ["⇇", "⇉"],
+  ["⇋", "⇌"],
+  ["⇍", "⇏"],
+  ["⇐", "⇒"],
+  ["⇖", "⇗"],
+  ["⇘", "⇙"],
+  ["⇚", "⇛"],
+  ["⇜", "⇝"],
+  ["⇠", "⇢"],
+  ["⇤", "⇥"],
+  ["⇦", "⇨"],
+  ["⇷", "⇸"],
+  ["⇺", "⇻"],
+  ["⇽", "⇾"],
+  ["┌", "┐"],
+  ["┍", "┑"],
+  ["┎", "┒"],
+  ["┏", "┓"],
+  ["└", "┘"],
+  ["┕", "┙"],
+  ["┖", "┚"],
+  ["┗", "┛"],
+  ["├", "┤"],
+  ["┝", "┥"],
+  ["┞", "┦"],
+  ["┟", "┧"],
+  ["┠", "┨"],
+  ["┡", "┩"],
+  ["┢", "┪"],
+  ["┣", "┫"],
+  ["┭", "┮"],
+  ["┱", "┲"],
+  ["┵", "┶"],
+  ["┹", "┺"],
+  ["┽", "┾"],
+  ["╃", "╄"],
+  ["╅", "╆"],
+  ["╉", "╊"],
+  ["╒", "╕"],
+  ["╓", "╖"],
+  ["╔", "╗"],
+  ["╘", "╛"],
+  ["╙", "╜"],
+  ["╚", "╝"],
+  ["╞", "╡"],
+  ["╟", "╢"],
+  ["╠", "╣"],
+  ["╭", "╮"],
+  ["╯", "╰"],
+  ["╱", "╲"],
+  ["╴", "╶"],
+  ["╸", "╺"],
+  ["╼", "╾"],
+  ["▌", "▐"],
+  ["▏", "▕"],
+  ["▖", "▗"],
+  ["▘", "▝"],
+  ["▙", "▟"],
+  ["▚", "▞"],
+  ["▛", "▜"],
+  ["▧", "▨"],
+  ["▶", "◀"],
+  ["▷", "◁"],
+  ["▸", "◂"],
+  ["▹", "◃"],
+  ["►", "◄"],
+  ["▻", "◅"],
+  ["◐", "◑"],
+  ["◖", "◗"],
+  ["◜", "◝"],
+  ["◞", "◟"],
+  ["◢", "◣"],
+  ["◤", "◥"],
+  ["◧", "◨"],
+  ["◭", "◮"],
+  ["◰", "◳"],
+  ["◱", "◲"],
+  ["◴", "◷"],
+  ["◵", "◶"],
+  ["◸", "◹"],
+  ["◺", "◿"],
+  ["⠁", "⠈"],
+  ["⠂", "⠐"],
+  ["⠃", "⠘"],
+  ["⠄", "⠠"],
+  ["⠅", "⠨"],
+  ["⠆", "⠰"],
+  ["⠇", "⠸"],
+  ["⠊", "⠑"],
+  ["⠋", "⠙"],
+  ["⠌", "⠡"],
+  ["⠍", "⠩"],
+  ["⠎", "⠱"],
+  ["⠏", "⠹"],
+  ["⠓", "⠚"],
+  ["⠔", "⠢"],
+  ["⠕", "⠪"],
+  ["⠖", "⠲"],
+  ["⠗", "⠺"],
+  ["⠜", "⠣"],
+  ["⠝", "⠫"],
+  ["⠞", "⠳"],
+  ["⠟", "⠻"],
+  ["⠥", "⠬"],
+  ["⠦", "⠴"],
+  ["⠧", "⠼"],
+  ["⠮", "⠵"],
+  ["⠯", "⠽"],
+  ["⠷", "⠾"],
+  ["⡀", "⢀"],
+  ["⡁", "⢈"],
+  ["⡂", "⢐"],
+  ["⡃", "⢘"],
+  ["⡄", "⢠"],
+  ["⡅", "⢨"],
+  ["⡆", "⢰"],
+  ["⡇", "⢸"],
+  ["⡈", "⢁"],
+  ["⡉", "⢉"],
+  ["⡊", "⢑"],
+  ["⡋", "⢙"],
+  ["⡌", "⢡"],
+  ["⡍", "⢩"],
+  ["⡎", "⢱"],
+  ["⡏", "⢹"],
+  ["⡐", "⢂"],
+  ["⡑", "⢊"],
+  ["⡒", "⢒"],
+  ["⡓", "⢚"],
+  ["⡔", "⢢"],
+  ["⡕", "⢪"],
+  ["⡖", "⢲"],
+  ["⡗", "⢺"],
+  ["⡘", "⢃"],
+  ["⡙", "⢋"],
+  ["⡚", "⢓"],
+  ["⡛", "⢛"],
+  ["⡜", "⢣"],
+  ["⡝", "⢫"],
+  ["⡞", "⢳"],
+  ["⡟", "⢻"],
+  ["⡠", "⢄"],
+  ["⡡", "⢌"],
+  ["⡢", "⢔"],
+  ["⡣", "⢜"],
+  ["⡤", "⢤"],
+  ["⡥", "⢬"],
+  ["⡦", "⢴"],
+  ["⡧", "⢼"],
+  ["⡨", "⢅"],
+  ["⡩", "⢍"],
+  ["⡪", "⢕"],
+  ["⡫", "⢝"],
+  ["⡬", "⢥"],
+  ["⡭", "⢭"],
+  ["⡮", "⢵"],
+  ["⡯", "⢽"],
+  ["⡰", "⢆"],
+  ["⡱", "⢎"],
+  ["⡲", "⢖"],
+  ["⡳", "⢞"],
+  ["⡴", "⢦"],
+  ["⡵", "⢮"],
+  ["⡶", "⢶"],
+  ["⡷", "⢾"],
+  ["⡸", "⢇"],
+  ["⡹", "⢏"],
+  ["⡺", "⢗"],
+  ["⡻", "⢟"],
+  ["⡼", "⢧"],
+  ["⡽", "⢯"],
+  ["⡾", "⢷"],
+  ["⡿", "⢿"],
+  ["⣁", "⣈"],
+  ["⣂", "⣐"],
+  ["⣃", "⣘"],
+  ["⣄", "⣠"],
+  ["⣅", "⣨"],
+  ["⣆", "⣰"],
+  ["⣇", "⣸"],
+  ["⣊", "⣑"],
+  ["⣋", "⣙"],
+  ["⣌", "⣡"],
+  ["⣍", "⣩"],
+  ["⣎", "⣱"],
+  ["⣏", "⣹"],
+  ["⣓", "⣚"],
+  ["⣔", "⣢"],
+  ["⣕", "⣪"],
+  ["⣖", "⣲"],
+  ["⣗", "⣺"],
+  ["⣜", "⣣"],
+  ["⣝", "⣫"],
+  ["⣞", "⣳"],
+  ["⣟", "⣻"],
+  ["⣥", "⣬"],
+  ["⣦", "⣴"],
+  ["⣧", "⣼"],
+  ["⣮", "⣵"],
+  ["⣯", "⣽"],
+  ["⣷", "⣾"],
+  ["🌒", "🌘"],
+  ["🌓", "🌗"],
+  ["🌔", "🌖"],
+  ["🏃", "🏃‍➡️"],
+  ["👈", "👉"],
+  ["👈🏽", "👉🏽"],
+  ["🚶", "🚶‍➡️"],
+  ["🤛", "🤜"],
+  ["🫷", "🫸"],
+];
 (() => {
   'use strict';
 
-  const decorator = document.getElementById('characterDecorator');
-  const $ = id => document.getElementById('decorate-' + id);
+  const root = document.getElementById('characterDecorator');
+  const fieldPrefix = root.dataset.fieldPrefix || '';
+  const $ = id => document.getElementById(fieldPrefix + id);
   const cellGrid = $('cellGrid');
   const nameInput = $('nameInput');
   const baseInput = $('baseInput');
   const markTable = $('markTable');
+  const characterTable = $('characterTable');
   const markStack = $('markStack');
   const output = $('output');
   const copyField = $('copyField');
@@ -2543,7 +3681,7 @@ const COMBINING_MARKS = [
   const maxRows = Number($('sceneRows').max);
   const maxColumns = Number($('sceneCols').max);
   const dottedCircle = '\u25cc';
-  const asciiText = /^[\x20-\x7e]*$/u;
+  const maxNameCells = 64;
   const makeCell = (base = ' ') => ({ base, marks: [] });
   const marks = COMBINING_MARKS.map(([code, name, position, tower]) => ({
     code, name, position, tower,
@@ -2552,16 +3690,33 @@ const COMBINING_MARKS = [
   }));
   const marksByCode = new Map(marks.map(mark => [mark.code, mark]));
   const marksByCharacter = new Map(marks.map(mark => [mark.character, mark]));
+  const characters = new Map(Object.values(DECORATOR_CHARACTERS).flat());
+  const joinedCharacters = [...characters.keys()].filter(character => character.length > 1)
+    .sort((left, right) => right.length - left.length);
+  const mirrors = new Map(DECORATOR_MIRRORS.flatMap(([left, right]) => [[left, right], [right, left]]));
   const positionLabels = {
     above: 'Above', below: 'Below', across: 'Across', bridge: 'Spans two cells', invisible: 'Invisible',
   };
 
-  const name = { cells: [], row: 0, column: 0 };
-  for (const character of decorator.dataset.sample) {
-    if (asciiText.test(character)) name.cells.push(makeCell(character));
-    else name.cells.at(-1).marks.push(marksByCharacter.get(character));
+  function readCells(text) {
+    const cells = [];
+    for (let index = 0; index < text.length;) {
+      const code = String.fromCodePoint(text.codePointAt(index));
+      const mark = marksByCharacter.get(code);
+      if (mark && cells.length) {
+        cells.at(-1).marks.push(mark);
+        index += code.length;
+        continue;
+      }
+      const base = joinedCharacters.find(character => text.startsWith(character, index)) ?? code;
+      if (!characters.has(base)) return null;
+      cells.push(makeCell(base));
+      index += base.length;
+    }
+    return cells;
   }
-  nameInput.value = name.cells.map(cell => cell.base).join('');
+
+  const name = { cells: readCells(root.dataset.sample ?? nameInput.value) ?? [], row: 0, column: 0, palette: 'marks' };
   // Keep the full canvas so a resize can reveal cells that were cropped.
   const scene = {
     cells: Array.from({ length: maxRows }, () => Array.from({ length: maxColumns }, () => makeCell())),
@@ -2569,6 +3724,7 @@ const COMBINING_MARKS = [
     columnCount: Number($('sceneCols').value),
     row: 0,
     column: 0,
+    palette: 'characters',
   };
   let mode = 'name';
   let scope = 'tower';
@@ -2581,6 +3737,9 @@ const COMBINING_MARKS = [
   const markText = cell => cell.marks.map(mark => mark.character).join('');
   const serializeCell = cell => cell.base + markText(cell);
   const nameText = () => name.cells.map(cell => cell.base).join('');
+  const codesFor = text => Array.from(text, character => 'U+' + character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'));
+  const paletteButtons = root.querySelectorAll('[data-palette]');
+  nameInput.value = nameText();
 
   function paintGlyph(target, base, decoration) {
     if (base !== ' ') {
@@ -2600,9 +3759,10 @@ const COMBINING_MARKS = [
     const text = rows().map(row => row.map(serializeCell).join('')).join('\n');
     output.textContent = text;
     output.classList.toggle('is-scene', mode === 'scene');
+    output.classList.toggle('tight-rows', mode === 'scene' && $('tightRows').checked);
     $('sceneCopyHint').hidden = mode !== 'scene';
     $('copyOutput').disabled = text.length === 0;
-    useInput.disabled = text.length === 0;
+    if (useInput) useInput.disabled = text.length === 0;
     copyField.hidden = true;
     copyField.value = '';
     copyStatus.textContent = '';
@@ -2698,12 +3858,12 @@ const COMBINING_MARKS = [
     $('selectionLabel').textContent = mode === 'name' ? `Character ${column + 1} of ${name.cells.length}` : `Row ${row + 1} · Column ${column + 1}`;
     paintGlyph($('selectedPreview'), cell.base, markText(cell));
     baseInput.value = cell.base === ' ' ? '' : cell.base;
-    $('baseCode').textContent = 'U+' + cell.base.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0');
+    $('baseCode').textContent = codesFor(cell.base).join(' ');
     $('baseError').textContent = '';
     paintStack(cell.marks);
   }
 
-  function selectCell(row, column) {
+  function selectCell(row, column, focus = true) {
     const current = editor();
     setCellPressed(cellButtons[current.row][current.column], false);
     current.row = row;
@@ -2711,7 +3871,7 @@ const COMBINING_MARKS = [
     const button = cellButtons[row][column];
     setCellPressed(button, true);
     renderInspector();
-    button.focus();
+    if (focus) button.focus();
   }
 
   function updateAfterCellEdit() {
@@ -2726,12 +3886,49 @@ const COMBINING_MARKS = [
     $('nameTools').hidden = sceneMode;
     $('sceneTools').hidden = !sceneMode;
     $('editorTitle').textContent = sceneMode ? 'Scene grid' : 'Name';
-    $('cellHint').textContent = sceneMode ? 'Pick a blank cell or move with the arrow keys.' :
-      name.cells.length ? 'Pick a character to decorate.' : 'Type a character to start.';
+    $('cellHint').textContent = sceneMode ? 'Click a cell and type or paste. Arrows move, Enter starts the next row, and Delete clears the cell.' :
+      name.cells.length ? 'Pick a character to decorate.' : 'Type or pick a character to start.';
+    $('sceneStatus').hidden = !sceneMode;
+    $('rowSpacing').hidden = !sceneMode;
     renderCells();
     renderInspector();
     renderOutput();
     for (const button of markTable.querySelectorAll('button')) button.disabled = !selectedCell();
+    showPalette();
+  }
+
+  function showPalette() {
+    const showCharacters = editor().palette === 'characters';
+    $('markTools').hidden = showCharacters;
+    $('markCount').hidden = showCharacters;
+    $('characterTools').hidden = !showCharacters;
+    $('characterCount').hidden = !showCharacters;
+    $('tableTitle').textContent = showCharacters ? 'Character palette' : 'Mark table';
+    for (const button of paletteButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.palette === editor().palette));
+    }
+  }
+
+  function moveScene(offset, focus = true) {
+    const index = scene.row * scene.columnCount + scene.column;
+    const maxIndex = scene.rowCount * scene.columnCount - 1;
+    const next = Math.max(0, Math.min(maxIndex, index + offset));
+    selectCell(Math.floor(next / scene.columnCount), next % scene.columnCount, focus);
+  }
+
+  function putCharacter(base, advance = false, focus = true) {
+    const cell = selectedCell();
+    if (!cell) {
+      name.cells = [makeCell(base)];
+      nameInput.value = nameText();
+      renderWorkspace();
+      return;
+    }
+    cell.base = base;
+    if (mode === 'name') nameInput.value = nameText();
+    $('sceneStatus').textContent = '';
+    updateAfterCellEdit();
+    if (advance && mode === 'scene') moveScene(1, focus);
   }
 
   function markDescription(mark) {
@@ -2770,45 +3967,88 @@ const COMBINING_MARKS = [
     $('markDetail').textContent = 'Choose a mark to add it to the selected character.';
   }
 
-  nameInput.addEventListener('input', () => {
-    const text = nameInput.value;
-    if (!asciiText.test(text)) {
+  function renderCharacterTable() {
+    const set = $('characterSet').value;
+    const search = $('characterSearch').value.trim().toLowerCase().replace(/^u\+/u, '');
+    const tiles = [];
+    for (const [character, name] of DECORATOR_CHARACTERS[set]) {
+      const codes = codesFor(character);
+      const codeList = codes.join(' ');
+      if (search && character !== search && !name.toLowerCase().includes(search) &&
+          !codes.some(code => code.toLowerCase().slice(2).includes(search))) continue;
+      const description = `${name} · ${codeList}`;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mark-tile';
+      button.dataset.character = character;
+      button.setAttribute('aria-label', `Place ${name}, ${codeList}`);
+      button.title = description;
+      const glyph = document.createElement('span');
+      glyph.className = 'mark-glyph';
+      glyph.setAttribute('aria-hidden', 'true');
+      glyph.textContent = character === ' ' || character === '\u2800' ? '\u2423' : character;
+      const code = document.createElement('span');
+      code.className = 'code';
+      code.textContent = codes.length === 1 ? codes[0] : codes[0] + '…';
+      button.append(glyph, code);
+      const showDetail = () => { $('characterDetail').textContent = description; };
+      button.addEventListener('pointerenter', showDetail);
+      button.addEventListener('focus', showDetail);
+      tiles.push(button);
+    }
+    characterTable.replaceChildren(...tiles);
+    $('characterCount').textContent = `${tiles.length} ${tiles.length === 1 ? 'character' : 'characters'}`;
+    $('noCharacters').hidden = tiles.length > 0;
+    $('characterDetail').textContent = 'Pick a character to put it in the selected cell.';
+  }
+
+  nameInput.addEventListener('input', event => {
+    if (event.isComposing) return;
+    const incoming = readCells(nameInput.value);
+    if (!incoming || incoming.length > maxNameCells) {
       nameInput.value = nameText();
-      $('nameError').textContent = 'Use ASCII base characters and add accents from the mark table.';
+      $('nameError').textContent = incoming ? 'Use up to 64 characters.' : 'Choose ASCII text or characters from the palette.';
       return;
     }
     $('nameError').textContent = '';
     const selected = name.cells[name.column];
     let start = 0;
     let oldEnd = name.cells.length;
-    let newEnd = text.length;
-    while (start < oldEnd && start < newEnd && name.cells[start].base === text[start]) start += 1;
-    while (oldEnd > start && newEnd > start && name.cells[oldEnd - 1].base === text[newEnd - 1]) {
+    let newEnd = incoming.length;
+    const matches = (old, next) => old.base === next.base && next.marks.length === 0;
+    while (start < oldEnd && start < newEnd && matches(name.cells[start], incoming[start])) start += 1;
+    while (oldEnd > start && newEnd > start && matches(name.cells[oldEnd - 1], incoming[newEnd - 1])) {
       oldEnd -= 1;
       newEnd -= 1;
     }
-    const fresh = Array.from(text.slice(start, newEnd), makeCell);
+    const fresh = incoming.slice(start, newEnd);
     name.cells = [...name.cells.slice(0, start), ...fresh, ...name.cells.slice(oldEnd)];
+    if (nameInput.value !== nameText()) nameInput.value = nameText();
     const position = name.cells.indexOf(selected);
     name.column = position < 0 ? Math.max(0, Math.min(name.column, name.cells.length - 1)) : position;
     renderWorkspace();
   });
 
   baseInput.addEventListener('focus', () => baseInput.select());
-  baseInput.addEventListener('input', () => {
+  baseInput.addEventListener('input', event => {
+    if (event.isComposing) return;
     const cell = selectedCell();
     const base = baseInput.value || ' ';
-    if (base.length !== 1 || !asciiText.test(base)) {
+    if (!characters.has(base)) {
       baseInput.value = cell.base === ' ' ? '' : cell.base;
-      $('baseError').textContent = 'Choose one ASCII character.';
+      $('baseError').textContent = 'Choose one ASCII character or one item from the palette.';
       return;
     }
-    cell.base = base;
-    if (mode === 'name') nameInput.value = nameText();
-    updateAfterCellEdit();
+    putCharacter(base);
   });
 
-  const modeButtons = decorator.querySelectorAll('[data-mode]');
+  $('mirrorBase').addEventListener('click', () => {
+    const reversed = mirrors.get(selectedCell().base);
+    if (reversed) putCharacter(reversed);
+    else $('baseError').textContent = 'There is no separate mirror in the palette for this character.';
+  });
+
+  const modeButtons = root.querySelectorAll('[data-mode]');
   for (const button of modeButtons) {
     button.addEventListener('click', () => {
       mode = button.dataset.mode;
@@ -2827,6 +4067,7 @@ const COMBINING_MARKS = [
     scene.columnCount = columnCount;
     scene.row = Math.min(scene.row, rowCount - 1);
     scene.column = Math.min(scene.column, columnCount - 1);
+    $('sceneStatus').textContent = '';
     renderWorkspace();
   });
 
@@ -2836,17 +4077,54 @@ const COMBINING_MARKS = [
   });
   const directions = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
   cellGrid.addEventListener('keydown', event => {
-    if (!Object.hasOwn(directions, event.key)) return;
-    const [dy, dx] = directions[event.key];
-    const current = editor();
-    if (mode === 'name' && dy) return;
+    if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || !selectedCell()) return;
+    const key = event.key;
+    if (Object.hasOwn(directions, key)) {
+      const [dy, dx] = directions[key];
+      const current = editor();
+      if (mode === 'name' && dy) return;
+      event.preventDefault();
+      const row = Math.max(0, Math.min(cellButtons.length - 1, current.row + dy));
+      const column = Math.max(0, Math.min(cellButtons[row].length - 1, current.column + dx));
+      selectCell(row, column);
+      return;
+    }
+    if (mode !== 'scene' || (!characters.has(key) && !['Enter', 'Delete', 'Backspace'].includes(key))) return;
     event.preventDefault();
-    const row = Math.max(0, Math.min(cellButtons.length - 1, current.row + dy));
-    const column = Math.max(0, Math.min(cellButtons[row].length - 1, current.column + dx));
-    selectCell(row, column);
+    if (characters.has(key)) putCharacter(key, true);
+    else if (key === 'Enter') selectCell(Math.min(scene.row + 1, scene.rowCount - 1), 0);
+    else {
+      if (key === 'Backspace') moveScene(-1);
+      selectedCell().marks = [];
+      putCharacter(' ');
+    }
   });
 
-  const scopeButtons = decorator.querySelectorAll('[data-scope]');
+  cellGrid.addEventListener('paste', event => {
+    if (mode !== 'scene') return;
+    const text = event.clipboardData?.getData('text/plain');
+    if (!text) return;
+    event.preventDefault();
+    const lines = text.split(/\r\n|[\r\n]/u);
+    if (lines.at(-1) === '') lines.pop();
+    const pasted = lines.map(readCells);
+    if (pasted.some(row => row === null)) {
+      $('sceneStatus').textContent = 'Paste ASCII or characters and combining marks from the palette.';
+      return;
+    }
+    if (scene.row + pasted.length > scene.rowCount || pasted.some(row => scene.column + row.length > scene.columnCount)) {
+      $('sceneStatus').textContent = 'Resize the grid or start closer to the top left to fit this paste.';
+      return;
+    }
+    for (const [y, row] of pasted.entries()) {
+      for (const [x, cell] of row.entries()) scene.cells[scene.row + y][scene.column + x] = cell;
+    }
+    $('sceneStatus').textContent = '';
+    renderWorkspace();
+    cellButtons[scene.row][scene.column].focus();
+  });
+
+  const scopeButtons = root.querySelectorAll('[data-scope]');
   for (const button of scopeButtons) {
     button.addEventListener('click', () => {
       scope = button.dataset.scope;
@@ -2856,6 +4134,20 @@ const COMBINING_MARKS = [
   }
   $('markSearch').addEventListener('input', renderMarkTable);
   $('markPosition').addEventListener('change', renderMarkTable);
+  for (const button of paletteButtons) {
+    button.addEventListener('click', () => {
+      editor().palette = button.dataset.palette;
+      showPalette();
+    });
+  }
+  $('characterSet').addEventListener('change', renderCharacterTable);
+  $('characterSearch').addEventListener('input', renderCharacterTable);
+  characterTable.addEventListener('click', event => {
+    const button = event.target.closest('button[data-character]');
+    if (!button) return;
+    $('characterDetail').textContent = button.title;
+    putCharacter(button.dataset.character, true, false);
+  });
   markTable.addEventListener('click', event => {
     const button = event.target.closest('button[data-code]');
     const cell = selectedCell();
@@ -2887,15 +4179,28 @@ const COMBINING_MARKS = [
     cellButtons[editor().row][editor().column].focus();
   });
 
-  useInput.addEventListener('click', () => {
+  async function copyPreview(field, reveal) {
+    if (typeof KuruFiles !== 'undefined') return KuruFiles.copy(field, reveal);
+    try {
+      await navigator.clipboard.writeText(field.value);
+      return 'Copied.';
+    } catch {
+      reveal();
+      field.focus();
+      field.select();
+      return 'Press Ctrl+C or Command+C to copy the selected text.';
+    }
+  }
+
+  useInput?.addEventListener('click', () => {
     KuruWordMangle.loadText(output.textContent, 'Decorator text loaded. Press Glitch It to apply your stack.');
   });
-
+  $('tightRows').addEventListener('change', renderOutput);
   $('copyOutput').addEventListener('click', async () => {
     const text = output.textContent;
     copyField.value = text;
     copyField.hidden = true;
-    const message = await KuruFiles.copy(copyField, () => {
+    const message = await copyPreview(copyField, () => {
       if (text === output.textContent) copyField.hidden = false;
     });
     if (text === output.textContent) copyStatus.textContent = message;
@@ -2903,6 +4208,7 @@ const COMBINING_MARKS = [
 
   renderWorkspace();
   renderMarkTable();
+  renderCharacterTable();
 })();
 </script>
 <script>
