@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0P7wAGdsTHgQu9onHMRZlvtcnW4/Mp4u8RJ3o4JJMg=' 'sha256-p5YmTfy5lJaB4mHCoc9Ahm0N3nTXGoPTHoab/TOK2h8=' 'sha256-J2YOIsIlddRtMxUKbtXWNGbQmG6P8wiyRu5reFAkYwg=' 'sha256-aRC4lWI8KNgCUbRnsHMbC1W1dsNJLEQA2kCOW2+eJXI=' 'sha256-dMsQ5QTQ15T89fCI8BIEZ6JeP9nat0kgZofd2+EYVko=' 'sha256-3CgxCJXNl80LZROIjJm/QmWz4L/fm6JajrqwSUiMeok=' 'sha256-aqxCTmK7AGkWuNy6QNOuFjg9vJx5tv57KC3qB8+X8J0=' 'sha256-B4Lg73SkYiU+ltf1kDlCtUS6I+NKyxPTX8jUVue1R+w='; style-src 'sha256-8+6D4r4dBYxHQHlKlAmXv5yNrC7iUD3IBe41hUAW5as='; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0P7wAGdsTHgQu9onHMRZlvtcnW4/Mp4u8RJ3o4JJMg=' 'sha256-p5YmTfy5lJaB4mHCoc9Ahm0N3nTXGoPTHoab/TOK2h8=' 'sha256-Djjn/AJnWyHhgiYlZQmssA9uRccN09WdHAWmA+Y84+0=' 'sha256-aRC4lWI8KNgCUbRnsHMbC1W1dsNJLEQA2kCOW2+eJXI=' 'sha256-dMsQ5QTQ15T89fCI8BIEZ6JeP9nat0kgZofd2+EYVko=' 'sha256-q1G9q4mzf0RHi6nfZXUlEDySYhZ0jNN30cBytsAgC4o=' 'sha256-aqxCTmK7AGkWuNy6QNOuFjg9vJx5tv57KC3qB8+X8J0=' 'sha256-B4Lg73SkYiU+ltf1kDlCtUS6I+NKyxPTX8jUVue1R+w='; style-src 'sha256-36mW7KaxCwZDCU6yvFGlLtY4RY0XYos9OvFeQcfoZ1M='; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>glitchKIT::</title>
   <style>
     :root{--bg:#08070d;--panel:#12101a;--ink:#f5f1ff;--muted:#958da8;--hot:#ff2aa1;--cyan:#49f6ff;--acid:#c6ff37;--line:#2c263b}
@@ -165,15 +165,15 @@
     .character-decorator .cell-scroller{overflow:auto;max-height:15.7rem;padding:.25rem;margin-inline:-.25rem}
     .character-decorator .cell-grid{display:grid;gap:.28rem}
     .character-decorator .name-grid{grid-template-columns:repeat(auto-fill,minmax(2.65rem,1fr))}
-    .character-decorator .scene-grid{width:max-content;grid-template-columns:repeat(var(--columns),2.05rem)}
+    .character-decorator .scene-grid{width:max-content;grid-template-columns:repeat(var(--columns),minmax(2.05rem,max-content))}
     .character-decorator .cell{display:grid;place-items:center;padding:0;min-height:2.75rem;min-width:0;background:var(--sunken);border:1px solid var(--edge);border-radius:.35rem;position:relative}
     .character-decorator .cell:hover{border-color:var(--violet);transform:none}
     .character-decorator .cell[aria-pressed=true]{background:#303624;border-color:var(--accent);color:var(--accent)}
     .character-decorator .cell[aria-pressed=true]::after{position:absolute;inset-inline:.26rem;inset-block-end:.23rem;block-size:2px;border-radius:2px;background:var(--accent);content:''}
     .character-decorator .cell-glyph{font-size:1.05rem;line-height:1;display:grid;align-items:center;white-space:pre;overflow:hidden;block-size:2.65rem}
     .character-decorator .dotted-guide,.character-decorator .cell-space{color:#7b7b80}
-    .character-decorator .scene-grid .cell{min-height:2.15rem}
-    .character-decorator .scene-grid .cell-glyph{block-size:2.05rem}
+    .character-decorator .scene-grid .cell{min-height:2.15rem;padding-inline:.35rem}
+    .character-decorator .scene-grid .cell-glyph{block-size:2.05rem;font-family:inherit}
     .character-decorator .inspector{border-top:1px solid var(--edge);margin-top:.85rem;padding-top:.85rem}
     .character-decorator .selection{display:grid;grid-template-columns:5.25rem minmax(0,1fr);align-items:center;gap:.8rem}
     .character-decorator .selected-preview{display:grid;place-items:center;min-height:5rem;max-height:8rem;padding:.35rem;overflow:auto;white-space:pre;font:2rem/2.4 var(--glyph);color:var(--accent);border:1px solid var(--edge);border-radius:.5rem;background:radial-gradient(ellipse at 50% 85%,#3d2f49,#1e172c 77%)}
@@ -204,11 +204,17 @@
     .character-decorator .output-panel{margin-top:.85rem}
     .character-decorator .output-panel .panel-head{flex-wrap:wrap}
     .character-decorator .output-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+    .character-decorator .scene-layout{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem;margin-bottom:.7rem}
+    .character-decorator .scene-layout select{display:block;width:auto;margin-top:.25rem}
     .character-decorator .row-spacing{display:inline-flex;align-items:center;gap:.3rem;padding-inline:.3rem}
     .character-decorator .row-spacing input{min-height:0;width:auto}
     .character-decorator .output{min-height:4.2rem;max-height:25rem;overflow:auto;margin:0;padding:.45rem .7rem;border-radius:.45rem;border:1px solid var(--edge);background:var(--sunken);color:var(--accent);font:inherit;font-size:clamp(1.1rem,3vw,1.52rem);font-variant-ligatures:none;line-height:2;white-space:pre}
     .character-decorator .output.is-scene{line-height:1.65}
     .character-decorator .output.tight-rows{line-height:1.08}
+    .character-decorator :is(.cell-grid,.output).proportional{font-family:'Segoe UI',Arial,sans-serif}
+    .character-decorator .output.scene-preview{padding:0}
+    .character-decorator .scene-preview canvas{display:block;max-width:none;max-height:none;border:0;border-radius:0;background:transparent;object-fit:fill;image-rendering:auto}
+    .character-decorator .output.accessible-output{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;clip-path:inset(50%);overflow:hidden}
     .character-decorator :is(#decorate-sceneCopyHint,.copy-status){margin-top:.5rem}
     .character-decorator .copy-status{color:var(--accent);font-size:.88rem}
     .character-decorator .copy-field{min-height:7rem;margin-top:.55rem;white-space:pre}
@@ -420,6 +426,7 @@ unknown potato in a hat</textarea>
                   <select id="decorate-characterSet">
                     <option value="drawing">Borders &amp; shading</option>
                     <option value="ascii">Printable ASCII</option>
+                    <option value="spaces">Space widths</option>
                     <option value="shapes">Geometric shapes</option>
                     <option value="arrows">Arrows</option>
                     <option value="braille">Braille patterns</option>
@@ -467,14 +474,32 @@ unknown potato in a hat</textarea>
         <div class="panel-head">
           <h3>Live output</h3>
           <div class="output-actions">
-            <label id="decorate-rowSpacing" class="row-spacing" hidden><input type="checkbox" id="decorate-tightRows"> Tight rows</label>
             <button type="button" id="decorate-useInput" class="quiet">Use as Known Input</button>
+            <button type="button" id="decorate-copySceneImage" class="quiet" hidden>Copy as image</button>
             <button type="button" id="decorate-copyOutput" class="acid">Copy text</button>
           </div>
         </div>
         <div class="panel-body">
+          <div id="decorate-sceneLayout" class="scene-layout" hidden>
+            <label>Font
+              <select id="decorate-sceneFont">
+                <option value="monospace">Monospace</option>
+                <option value="proportional">Proportional</option>
+              </select>
+            </label>
+            <label>Spacing
+              <select id="decorate-sceneSpacing">
+                <option value="aligned">Aligned columns</option>
+                <option value="natural">Natural widths</option>
+              </select>
+            </label>
+            <label class="row-spacing"><input type="checkbox" id="decorate-tightRows"> Tight rows</label>
+          </div>
+          <div id="decorate-scenePreview" class="output scene-preview" tabindex="0" aria-label="Scene layout preview" hidden>
+            <canvas id="decorate-sceneCanvas" aria-hidden="true"></canvas>
+          </div>
           <pre id="decorate-output" class="output" tabindex="0" dir="ltr" aria-label="Decorated text"></pre>
-          <p id="decorate-sceneCopyHint" class="hint" hidden>Paste into a monospaced block that preserves spaces to keep the scene aligned.</p>
+          <p id="decorate-sceneCopyHint" class="hint" hidden>Copy text keeps the characters and spaces. Copy as image keeps the layout.</p>
           <textarea id="decorate-copyField" class="copy-field" aria-label="Decorated text to copy" readonly rows="4" spellcheck="false" hidden></textarea>
           <p id="decorate-copyStatus" role="status" class="copy-status"></p>
         </div>
@@ -1402,7 +1427,6 @@ const KuruFiles = (() => {
 
   return { download, copy, copyPicture };
 })();
-
 const KuruWordMangle = (() => {
   const $ = id => document.getElementById(id);
   const core = GlitchKitCore;
@@ -2569,6 +2593,22 @@ const COMBINING_MARKS = [
 ];
 // Character names from the Unicode Character Database, with a selected emoji set.
 const DECORATOR_CHARACTERS = {
+  spaces: [
+    [" ", "Space"],
+    ["\u00A0", "No-break space"],
+    ["\u2002", "En space"],
+    ["\u2003", "Em space"],
+    ["\u2004", "Three-per-em space"],
+    ["\u2005", "Four-per-em space"],
+    ["\u2006", "Six-per-em space"],
+    ["\u2007", "Figure space"],
+    ["\u2008", "Punctuation space"],
+    ["\u2009", "Thin space"],
+    ["\u200A", "Hair space"],
+    ["\u202F", "Narrow no-break space"],
+    ["\u205F", "Medium mathematical space"],
+    ["\u3000", "Ideographic space"],
+  ],
   drawing: [
     ["─", "Box drawings light horizontal"],
     ["│", "Box drawings light vertical"],
@@ -3662,6 +3702,94 @@ const DECORATOR_MIRRORS = [
   ["🤛", "🤜"],
   ["🫷", "🫸"],
 ];
+const KuruScenePreview = (() => {
+  function paint(canvas, rows, options) {
+    const context = canvas.getContext('2d');
+    if (!context) return false;
+    const { fontFamily, fontSize, aligned, tight, foreground, background, pixelRatio } = options;
+    const font = `${fontSize}px ${fontFamily}`;
+    function setFont() {
+      context.font = font;
+      context.direction = 'ltr';
+      context.textBaseline = 'alphabetic';
+      context.textAlign = 'left';
+    }
+    setFont();
+
+    const metricsByText = new Map();
+    function measure(text) {
+      if (!metricsByText.has(text)) {
+        const metrics = context.measureText(text);
+        metricsByText.set(text, {
+          text,
+          left: Math.max(0, metrics.actualBoundingBoxLeft ?? 0),
+          right: Math.max(metrics.width, metrics.actualBoundingBoxRight ?? 0),
+          ascent: Math.max(0, metrics.actualBoundingBoxAscent ?? 0),
+          descent: Math.max(0, metrics.actualBoundingBoxDescent ?? 0),
+        });
+      }
+      return metricsByText.get(text);
+    }
+
+    const measuredRows = rows.map(row => (aligned ? row : [row.join('')]).map(measure));
+    const columns = measuredRows[0].map(() => ({ left: 0, right: 0, x: 0 }));
+    for (const row of measuredRows) {
+      for (const [index, glyph] of row.entries()) {
+        const column = columns[index];
+        column.left = Math.max(column.left, glyph.left);
+        column.right = Math.max(column.right, glyph.right);
+      }
+    }
+    const padX = 12;
+    const padY = 8;
+    let rightEdge = padX;
+    for (const column of columns) {
+      column.x = rightEdge + column.left;
+      rightEdge = column.x + column.right;
+    }
+
+    const fontMetrics = context.measureText('Mg');
+    const ascent = fontMetrics.fontBoundingBoxAscent ?? fontSize * 0.8;
+    const descent = fontMetrics.fontBoundingBoxDescent ?? fontSize * 0.2;
+    const lineHeight = fontSize * (tight ? 1.08 : 1.65);
+    let top = 0;
+    let bottom = 0;
+    let nextRow = 0;
+    const positions = measuredRows.map(row => {
+      const rowAscent = Math.max(ascent, ...row.map(glyph => glyph.ascent));
+      const rowDescent = Math.max(descent, ...row.map(glyph => glyph.descent));
+      const height = tight ? lineHeight : Math.max(lineHeight, rowAscent + rowDescent);
+      const baseline = tight ? (height + ascent - descent) / 2 : (height + rowAscent - rowDescent) / 2;
+      const y = nextRow + baseline;
+      top = Math.min(top, y - rowAscent);
+      bottom = Math.max(bottom, y + rowDescent);
+      nextRow += height;
+      return { row, y };
+    });
+
+    const width = Math.ceil(rightEdge + padX);
+    const height = Math.ceil(Math.max(nextRow, bottom) - top + padY * 2);
+    // Downsample very tall mark stacks so the canvas stays exportable.
+    const scale = Math.min(pixelRatio || 1, 2, 4096 / width, 4096 / height);
+    canvas.width = Math.max(1, Math.ceil(width * scale));
+    canvas.height = Math.max(1, Math.ceil(height * scale));
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    context.fillStyle = background;
+    context.fillRect(0, 0, width, height);
+    setFont();
+    context.fillStyle = foreground;
+    for (const { row, y } of positions) {
+      for (const [index, glyph] of row.entries()) {
+        context.fillText(glyph.text, columns[index].x, y + padY - top);
+      }
+    }
+    return true;
+  }
+
+  return { paint };
+})();
 (() => {
   'use strict';
 
@@ -3675,6 +3803,9 @@ const DECORATOR_MIRRORS = [
   const characterTable = $('characterTable');
   const markStack = $('markStack');
   const output = $('output');
+  const scenePreview = $('scenePreview');
+  const sceneCanvas = $('sceneCanvas');
+  const copySceneImage = $('copySceneImage');
   const copyField = $('copyField');
   const copyStatus = $('copyStatus');
   const useInput = $('useInput');
@@ -3682,6 +3813,7 @@ const DECORATOR_MIRRORS = [
   const maxColumns = Number($('sceneCols').max);
   const dottedCircle = '\u25cc';
   const maxNameCells = 64;
+  const isSpace = character => /^\p{Zs}$/u.test(character);
   const makeCell = (base = ' ') => ({ base, marks: [] });
   const marks = COMBINING_MARKS.map(([code, name, position, tower]) => ({
     code, name, position, tower,
@@ -3742,7 +3874,7 @@ const DECORATOR_MIRRORS = [
   nameInput.value = nameText();
 
   function paintGlyph(target, base, decoration) {
-    if (base !== ' ') {
+    if (!isSpace(base)) {
       target.textContent = base + decoration;
       return;
     }
@@ -3756,11 +3888,35 @@ const DECORATOR_MIRRORS = [
   }
 
   function renderOutput() {
-    const text = rows().map(row => row.map(serializeCell).join('')).join('\n');
+    const glyphRows = rows().map(row => row.map(serializeCell));
+    const text = glyphRows.map(row => row.join('')).join('\n');
+    const sceneMode = mode === 'scene';
+    const proportional = sceneMode && $('sceneFont').value === 'proportional';
+    const tight = sceneMode && $('tightRows').checked;
     output.textContent = text;
-    output.classList.toggle('is-scene', mode === 'scene');
-    output.classList.toggle('tight-rows', mode === 'scene' && $('tightRows').checked);
-    $('sceneCopyHint').hidden = mode !== 'scene';
+    output.classList.toggle('is-scene', sceneMode);
+    output.classList.toggle('tight-rows', tight);
+    output.classList.toggle('proportional', proportional);
+    cellGrid.classList.toggle('proportional', proportional);
+
+    let previewReady = false;
+    if (sceneMode) {
+      const style = getComputedStyle(output);
+      previewReady = KuruScenePreview.paint(sceneCanvas, glyphRows, {
+        fontFamily: style.fontFamily,
+        fontSize: Number.parseFloat(style.fontSize),
+        foreground: style.color,
+        background: style.backgroundColor,
+        pixelRatio: window.devicePixelRatio,
+        aligned: $('sceneSpacing').value === 'aligned',
+        tight,
+      });
+    }
+    output.classList.toggle('accessible-output', previewReady);
+    output.tabIndex = previewReady ? -1 : 0;
+    scenePreview.hidden = !previewReady;
+    copySceneImage.hidden = !previewReady;
+    $('sceneCopyHint').hidden = !previewReady;
     $('copyOutput').disabled = text.length === 0;
     if (useInput) useInput.disabled = text.length === 0;
     copyField.hidden = true;
@@ -3772,13 +3928,13 @@ const DECORATOR_MIRRORS = [
     const row = Number(button.dataset.row);
     const column = Number(button.dataset.column);
     const position = mode === 'name' ? `Character ${column + 1}` : `Row ${row + 1}, column ${column + 1}`;
-    const base = cell.base === ' ' ? 'Space' : cell.base;
+    const base = isSpace(cell.base) ? characters.get(cell.base) : cell.base;
     const count = cell.marks.length;
     const description = `${position}, ${base}${count ? `, ${count} ${count === 1 ? 'mark' : 'marks'}` : ''}`;
     button.setAttribute('aria-label', description);
     button.title = description;
     const preview = button.firstElementChild;
-    const empty = cell.base === ' ' && count === 0;
+    const empty = isSpace(cell.base) && count === 0;
     preview.classList.toggle('cell-space', empty);
     if (empty) preview.textContent = '·';
     else paintGlyph(preview, cell.base, markText(cell));
@@ -3889,7 +4045,7 @@ const DECORATOR_MIRRORS = [
     $('cellHint').textContent = sceneMode ? 'Click a cell and type or paste. Arrows move, Enter starts the next row, and Delete clears the cell.' :
       name.cells.length ? 'Pick a character to decorate.' : 'Type or pick a character to start.';
     $('sceneStatus').hidden = !sceneMode;
-    $('rowSpacing').hidden = !sceneMode;
+    $('sceneLayout').hidden = !sceneMode;
     renderCells();
     renderInspector();
     renderOutput();
@@ -3986,7 +4142,7 @@ const DECORATOR_MIRRORS = [
       const glyph = document.createElement('span');
       glyph.className = 'mark-glyph';
       glyph.setAttribute('aria-hidden', 'true');
-      glyph.textContent = character === ' ' || character === '\u2800' ? '\u2423' : character;
+      glyph.textContent = isSpace(character) || character === '\u2800' ? '\u2423' : character;
       const code = document.createElement('span');
       code.className = 'code';
       code.textContent = codes.length === 1 ? codes[0] : codes[0] + '…';
@@ -4179,31 +4335,25 @@ const DECORATOR_MIRRORS = [
     cellButtons[editor().row][editor().column].focus();
   });
 
-  async function copyPreview(field, reveal) {
-    if (typeof KuruFiles !== 'undefined') return KuruFiles.copy(field, reveal);
-    try {
-      await navigator.clipboard.writeText(field.value);
-      return 'Copied.';
-    } catch {
-      reveal();
-      field.focus();
-      field.select();
-      return 'Press Ctrl+C or Command+C to copy the selected text.';
-    }
-  }
-
   useInput?.addEventListener('click', () => {
     KuruWordMangle.loadText(output.textContent, 'Decorator text loaded. Press Glitch It to apply your stack.');
   });
-  $('tightRows').addEventListener('change', renderOutput);
+  for (const id of ['sceneFont', 'sceneSpacing', 'tightRows']) $(id).addEventListener('change', renderOutput);
+  window.addEventListener('resize', () => {
+    if (mode === 'scene') renderOutput();
+  });
   $('copyOutput').addEventListener('click', async () => {
     const text = output.textContent;
     copyField.value = text;
     copyField.hidden = true;
-    const message = await copyPreview(copyField, () => {
+    const message = await KuruFiles.copy(copyField, () => {
       if (text === output.textContent) copyField.hidden = false;
     });
     if (text === output.textContent) copyStatus.textContent = message;
+  });
+  copySceneImage.addEventListener('click', async () => {
+    try { copyStatus.textContent = await KuruFiles.copyPicture(sceneCanvas, 'glitchKIT-scene.png'); }
+    catch (error) { copyStatus.textContent = error.message; }
   });
 
   renderWorkspace();
