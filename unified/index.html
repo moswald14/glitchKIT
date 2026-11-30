@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0P7wAGdsTHgQu9onHMRZlvtcnW4/Mp4u8RJ3o4JJMg=' 'sha256-p5YmTfy5lJaB4mHCoc9Ahm0N3nTXGoPTHoab/TOK2h8=' 'sha256-Ydy5DmCxlaARxxNNek6oRQKSmVR012BeJbC56VflXLc=' 'sha256-aRC4lWI8KNgCUbRnsHMbC1W1dsNJLEQA2kCOW2+eJXI=' 'sha256-dMsQ5QTQ15T89fCI8BIEZ6JeP9nat0kgZofd2+EYVko=' 'sha256-aqxCTmK7AGkWuNy6QNOuFjg9vJx5tv57KC3qB8+X8J0=' 'sha256-B4Lg73SkYiU+ltf1kDlCtUS6I+NKyxPTX8jUVue1R+w='; style-src 'sha256-KzbeffhNYJ6KEJtpEj9bdEWWdUKQiAJrrMvp2zBVvdk='; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0P7wAGdsTHgQu9onHMRZlvtcnW4/Mp4u8RJ3o4JJMg=' 'sha256-p5YmTfy5lJaB4mHCoc9Ahm0N3nTXGoPTHoab/TOK2h8=' 'sha256-J2YOIsIlddRtMxUKbtXWNGbQmG6P8wiyRu5reFAkYwg=' 'sha256-aRC4lWI8KNgCUbRnsHMbC1W1dsNJLEQA2kCOW2+eJXI=' 'sha256-dMsQ5QTQ15T89fCI8BIEZ6JeP9nat0kgZofd2+EYVko=' 'sha256-gfQ7aks2QMy+BxM8LHDsrjxbgZhMU0UaK3/6pCXqjto=' 'sha256-aqxCTmK7AGkWuNy6QNOuFjg9vJx5tv57KC3qB8+X8J0=' 'sha256-B4Lg73SkYiU+ltf1kDlCtUS6I+NKyxPTX8jUVue1R+w='; style-src 'sha256-A5haRGqwg3kwKvPGAAd08RA5w2Kz3lYNyTZKpORx4dY='; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>glitchKIT::</title>
   <style>
     :root{--bg:#08070d;--panel:#12101a;--ink:#f5f1ff;--muted:#958da8;--hot:#ff2aa1;--cyan:#49f6ff;--acid:#c6ff37;--line:#2c263b}
@@ -125,12 +125,92 @@
     #paintStatus{margin:4px 0}
     @media(max-width:700px){.word-search-game,.paint-layout{grid-template-columns:minmax(0,1fr)}.paint-tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));align-items:center}}
     @media(max-width:520px){.sauce-rack,.layer-card{padding-inline:8px}.rack-controls label,.placement-controls label{flex-wrap:wrap}.rack-controls button{padding:7px 9px}.layer-card legend::before{width:23px}}
+    .decorated-title{line-height:1.57}
+    .decorator-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #514563;border-radius:8px;background:#20172c;color:var(--ink);text-decoration:none}
+    .decorator-link:hover{border-color:var(--cyan);color:var(--cyan)}
+    .character-decorator{--pad:.9rem;--surface:#1c1627;--sunken:#0f0c17;--raised:#2b213b;--edge:#493958;--soft:#c5b6d2;--accent:var(--acid);--violet:#d4afff;--glyph:'DejaVu Sans','Segoe UI Symbol',sans-serif;min-width:0}
+    .character-decorator :is(h3,h4,p){margin:0}
+    .character-decorator h3{font-size:1.05rem}
+    .character-decorator h4{font-size:.95rem}
+    .character-decorator .decorator-intro{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.7rem;margin-bottom:.9rem}
+    .character-decorator .decorator-intro h2{margin-bottom:.3rem}
+    .character-decorator .decorator-intro p{color:var(--soft);font-size:.9rem}
+    .character-decorator .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.85rem;align-items:start}
+    .character-decorator .decorator-card{min-width:0;background:var(--surface);border:1px solid var(--edge);border-radius:.7rem}
+    .character-decorator .panel-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:3.2rem;border-bottom:1px solid var(--edge);padding:.55rem var(--pad)}
+    .character-decorator .panel-body{padding:.8rem var(--pad) var(--pad)}
+    .character-decorator .code{font-size:.84rem;color:var(--violet)}
+    .character-decorator .hint{font-size:.87rem;color:var(--soft)}
+    .character-decorator .error{font-size:.86rem;color:#ffc1cb}
+    .character-decorator :is(.error,.copy-status):empty{display:none}
+    .character-decorator .error:not(:empty){margin-top:.4rem}
+    .character-decorator .segmented{display:inline-flex;gap:.25rem;padding:.25rem;border:1px solid var(--edge);border-radius:.6rem;background:var(--sunken)}
+    .character-decorator :is(.segmented button,.quiet,.output-actions .acid){min-height:2.25rem;padding:.35rem .6rem;font-weight:650;font-size:.87rem}
+    .character-decorator .segmented button{background:transparent;color:var(--soft);border-color:transparent}
+    .character-decorator .segmented button:hover{background:var(--raised);color:var(--ink);transform:none}
+    .character-decorator .segmented button[aria-pressed=true]{background:var(--accent);color:#191e0c}
+    .character-decorator .modes button{min-width:4.5rem}
+    .character-decorator .quiet{background:var(--raised);border-color:var(--edge)}
+    .character-decorator label{display:block;color:var(--soft);font-size:.86rem;font-weight:600}
+    .character-decorator :is(input,select){min-height:2.45rem;min-width:0;width:100%;padding:.35rem .55rem;border:1px solid var(--edge);border-radius:.45rem;background:var(--sunken);color:var(--ink)}
+    .character-decorator input::placeholder{color:#b2a2c0}
+    .character-decorator :is(#decorate-nameInput,.dimensions input,.filters input,.filters select){margin-top:.25rem}
+    .character-decorator .dimensions{display:flex;align-items:end;flex-wrap:wrap;gap:.6rem}
+    .character-decorator .dimensions label{width:5rem}
+    .character-decorator .dimensions button{min-height:2.45rem}
+    .character-decorator .cell-hint{margin:.75rem 0 .25rem}
+    .character-decorator .cell-scroller{overflow:auto;max-height:15.7rem;padding:.25rem;margin-inline:-.25rem}
+    .character-decorator .cell-grid{display:grid;gap:.28rem}
+    .character-decorator .name-grid{grid-template-columns:repeat(auto-fill,minmax(2.65rem,1fr))}
+    .character-decorator .scene-grid{width:max-content;grid-template-columns:repeat(var(--columns),2.05rem)}
+    .character-decorator .cell{display:grid;place-items:center;padding:0;min-height:2.75rem;min-width:0;background:var(--sunken);border:1px solid var(--edge);border-radius:.35rem;position:relative}
+    .character-decorator .cell:hover{border-color:var(--violet);transform:none}
+    .character-decorator .cell[aria-pressed=true]{background:#303624;border-color:var(--accent);color:var(--accent)}
+    .character-decorator .cell[aria-pressed=true]::after{position:absolute;inset-inline:.26rem;inset-block-end:.23rem;block-size:2px;border-radius:2px;background:var(--accent);content:''}
+    .character-decorator .cell-glyph{font-size:1.05rem;line-height:1;display:grid;align-items:center;white-space:pre;overflow:hidden;block-size:2.65rem}
+    .character-decorator .dotted-guide,.character-decorator .cell-space{color:#7b7b80}
+    .character-decorator .scene-grid .cell{min-height:2.15rem}
+    .character-decorator .scene-grid .cell-glyph{block-size:2.05rem}
+    .character-decorator .inspector{border-top:1px solid var(--edge);margin-top:.85rem;padding-top:.85rem}
+    .character-decorator .selection{display:grid;grid-template-columns:5.25rem minmax(0,1fr);align-items:center;gap:.8rem}
+    .character-decorator .selected-preview{display:grid;place-items:center;min-height:5rem;max-height:8rem;padding:.35rem;overflow:auto;white-space:pre;font:2rem/2.4 var(--glyph);color:var(--accent);border:1px solid var(--edge);border-radius:.5rem;background:radial-gradient(ellipse at 50% 85%,#3d2f49,#1e172c 77%)}
+    .character-decorator .base-control{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;margin-top:.4rem}
+    .character-decorator #decorate-baseInput{width:4.35rem}
+    .character-decorator .stack-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-top:.8rem}
+    .character-decorator .empty-stack{margin-top:.4rem}
+    .character-decorator .mark-stack{margin:0;padding:0;max-height:15rem;overflow:auto;list-style:none}
+    .character-decorator .mark-stack li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem .55rem;padding:.45rem 0;border-bottom:1px solid var(--edge)}
+    .character-decorator .mark-stack li:last-child{border-bottom:0}
+    .character-decorator .stack-mark{display:flex;align-items:center;gap:.4rem;min-width:0;font-size:.86rem}
+    .character-decorator .stack-glyph{display:inline-grid;place-items:center;min-width:1.7rem;height:1.8rem;flex:none;font:1.13rem var(--glyph);color:var(--violet)}
+    .character-decorator .stack-mark span:last-child{min-width:0;overflow-wrap:anywhere}
+    .character-decorator .stack-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.22rem}
+    .character-decorator .stack-actions button{min-height:2rem;padding:.22rem .38rem}
+    .character-decorator .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(8.25rem,.53fr);gap:.6rem;margin:.72rem 0}
+    .character-decorator .palette-scroller{max-height:21rem;overflow:auto;padding:.28rem;margin-inline:-.28rem}
+    .character-decorator .mark-table{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.1rem,1fr));gap:.35rem}
+    .character-decorator .mark-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:3.65rem;padding:.08rem .14rem .2rem;background:var(--sunken);border:1px solid var(--edge);border-radius:.4rem}
+    .character-decorator .mark-tile:hover:not(:disabled){background:var(--raised);border-color:var(--accent);color:var(--accent);transform:none}
+    .character-decorator .mark-glyph{font:1.72rem/1.36 var(--glyph)}
+    .character-decorator .mark-tile .code{font-size:.73rem}
+    .character-decorator #decorate-noMarks{padding-block:.5rem}
+    .character-decorator .mark-detail{margin-top:.45rem;min-height:1.3em;color:var(--soft);font-size:.86rem}
+    .character-decorator .output-panel{margin-top:.85rem}
+    .character-decorator .output-panel .panel-head{flex-wrap:wrap}
+    .character-decorator .output-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+    .character-decorator .output{min-height:4.2rem;max-height:25rem;overflow:auto;margin:0;padding:.45rem .7rem;border-radius:.45rem;border:1px solid var(--edge);background:var(--sunken);color:var(--accent);font:inherit;font-size:clamp(1.1rem,3vw,1.52rem);font-variant-ligatures:none;line-height:2;white-space:pre}
+    .character-decorator .output.is-scene{line-height:1.65}
+    .character-decorator :is(#decorate-sceneCopyHint,.copy-status){margin-top:.5rem}
+    .character-decorator .copy-status{color:var(--accent);font-size:.88rem}
+    .character-decorator .copy-field{min-height:7rem;margin-top:.55rem;white-space:pre}
+    @media(max-width:850px){.character-decorator .workspace{grid-template-columns:minmax(0,1fr)}.character-decorator .palette-scroller{max-height:18rem}}
+    @media(max-width:500px){.character-decorator{--pad:.62rem}.character-decorator .name-grid{grid-template-columns:repeat(auto-fill,minmax(2.35rem,1fr))}.character-decorator .mark-table{grid-template-columns:repeat(auto-fill,minmax(3.4rem,1fr))}.character-decorator .selection{grid-template-columns:4.1rem minmax(0,1fr)}}
   </style>
 </head>
 <body>
   <header>
     <div class="tag">mozWORLD LABS // KURU CHECK</div>
-    <h1>glitchKIT::</h1>
+    <h1 class="decorated-title" aria-label="glitchKIT::">g̭͝l̸i̵tc͢h͚KͯIͦTͯ::</h1>
   </header>
   <main>
     <section class="panel" aria-labelledby="wordTitle">
@@ -205,6 +285,7 @@ unknown potato in a hat</textarea>
         <button type="button" id="downloadText">SAVE .TXT</button>
         <button type="button" id="stamp">ASCII STAMP</button>
         <button type="button" id="searchFromWords">WORD SEARCH FROM INPUT</button>
+        <a class="decorator-link" href="#decoratorTitle">CHARACTER DECORATOR</a>
       </div>
       <p class="status" id="wordStatus" role="status"></p>
       <div class="tiny checksum" id="hash"></div>
@@ -257,6 +338,107 @@ unknown potato in a hat</textarea>
       </div>
     </section>
 
+    <section id="characterDecorator" class="panel character-decorator" aria-labelledby="decoratorTitle" data-sample="g̭͝l̸i̵tc͢h͚KͯIͦTͯ">
+      <div class="decorator-intro">
+        <div>
+          <h2 id="decoratorTitle" tabindex="-1">CHARACTER DECORATOR</h2>
+          <p>Stack Unicode combining marks on a name or a grid of spaces.</p>
+        </div>
+        <div class="segmented modes" role="group" aria-label="Decorator mode">
+          <button type="button" data-mode="name" aria-pressed="true">Name</button>
+          <button type="button" data-mode="scene" aria-pressed="false">Scene</button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="decorator-card">
+          <div class="panel-head"><h3 id="decorate-editorTitle">Name</h3></div>
+          <div class="panel-body">
+            <div id="decorate-nameTools">
+              <label for="decorate-nameInput">ASCII text</label>
+              <input type="text" id="decorate-nameInput" maxlength="64" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="decorate-nameError">
+              <p id="decorate-nameError" class="error" role="status"></p>
+            </div>
+            <form id="decorate-sceneTools" class="dimensions" hidden>
+              <label>Columns <input id="decorate-sceneCols" type="number" value="12" min="1" max="40" required></label>
+              <label>Rows <input id="decorate-sceneRows" type="number" value="4" min="1" max="12" required></label>
+              <button type="submit" class="quiet">Resize grid</button>
+            </form>
+            <p class="hint cell-hint" id="decorate-cellHint">Pick a character to decorate.</p>
+            <div class="cell-scroller">
+              <div id="decorate-cellGrid" class="cell-grid" role="group" aria-label="Characters in name" aria-describedby="decorate-cellHint"></div>
+            </div>
+            <div class="inspector" id="decorate-inspector" hidden>
+              <div class="selection">
+                <div id="decorate-selectedPreview" class="selected-preview" dir="ltr" aria-hidden="true"></div>
+                <div class="selection-details">
+                  <h4 id="decorate-selectionLabel">Character 1</h4>
+                  <div class="base-control">
+                    <label for="decorate-baseInput">Base character</label>
+                    <input id="decorate-baseInput" type="text" maxlength="1" placeholder="Space" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="decorate-baseCode decorate-baseError">
+                    <span id="decorate-baseCode" class="code"></span>
+                  </div>
+                  <p id="decorate-baseError" class="error" role="status"></p>
+                </div>
+              </div>
+              <div class="stack-head">
+                <h4>Mark stack</h4>
+                <button type="button" id="decorate-clearMarks" class="quiet" disabled>Clear marks</button>
+              </div>
+              <p id="decorate-emptyStack" class="hint empty-stack">Pick a mark from the table to start.</p>
+              <ol id="decorate-markStack" class="mark-stack" aria-label="Marks in text order"></ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="decorator-card">
+          <div class="panel-head">
+            <h3>Mark table</h3>
+            <span id="decorate-markCount" class="code" aria-live="polite"></span>
+          </div>
+          <div class="panel-body">
+            <div class="segmented scopes" role="group" aria-label="Mark catalog">
+              <button type="button" data-scope="tower" aria-pressed="true">Zalgo towers</button>
+              <button type="button" data-scope="all" aria-pressed="false">All 112 marks</button>
+            </div>
+            <div class="filters">
+              <label>Search marks <input type="search" id="decorate-markSearch" placeholder="Name or U+ code" autocomplete="off" spellcheck="false"></label>
+              <label>Position
+                <select id="decorate-markPosition">
+                  <option value="all">Any position</option>
+                  <option value="above">Above</option>
+                  <option value="below">Below</option>
+                  <option value="across">Across</option>
+                  <option value="bridge">Spans two</option>
+                  <option value="invisible">Invisible</option>
+                </select>
+              </label>
+            </div>
+            <div class="palette-scroller">
+              <div id="decorate-markTable" class="mark-table" role="group" aria-label="Combining marks"></div>
+              <p id="decorate-noMarks" class="hint" hidden>No marks match these filters.</p>
+            </div>
+            <p id="decorate-markDetail" class="mark-detail">Choose a mark to add it to the selected character.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="decorator-card output-panel">
+        <div class="panel-head">
+          <h3>Live output</h3>
+          <div class="output-actions">
+            <button type="button" id="decorate-useInput" class="quiet">Use as Known Input</button>
+            <button type="button" id="decorate-copyOutput" class="acid">Copy text</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <pre id="decorate-output" class="output" tabindex="0" dir="ltr" aria-label="Decorated text"></pre>
+          <p id="decorate-sceneCopyHint" class="hint" hidden>Paste into a monospaced block that preserves spaces to keep the scene aligned.</p>
+          <textarea id="decorate-copyField" class="copy-field" aria-label="Decorated text to copy" readonly rows="4" spellcheck="false" hidden></textarea>
+          <p id="decorate-copyStatus" role="status" class="copy-status"></p>
+        </div>
+      </div>
+    </section>
     <details class="panel secret-panel">
       <summary>ENCRYPT / DECRYPT</summary>
       <div class="controls" role="group" aria-label="Message mode">
@@ -1604,12 +1786,16 @@ const KuruWordMangle = (() => {
     }
   }
 
-  function loadPuzzle(text) {
+  function loadText(text, message) {
     if (previousInput === null) previousInput = source.value;
     source.value = text;
     restoreInput.hidden = false;
-    say('Word search grid loaded. Press Glitch It to apply your stack.');
+    say(message);
     source.focus();
+  }
+
+  function loadPuzzle(text) {
+    loadText(text, 'Word search grid loaded. Press Glitch It to apply your stack.');
   }
 
   function glitchPuzzle(text) {
@@ -1722,7 +1908,7 @@ const KuruWordMangle = (() => {
   loadMix();
   refreshSavedMixes();
   run();
-  return { loadPuzzle, glitchPuzzle };
+  return { loadText, loadPuzzle, glitchPuzzle };
 })();
 </script>
 <script>
@@ -2222,6 +2408,501 @@ const KuruWordSearch = (() => {
     try { KuruPixelWrecker.useCanvas(KuruPictures.puzzle(puzzle), 'Word search loaded as an image. Pick a pixel effect.'); }
     catch (error) { say(error.message, true); }
   });
+})();
+</script>
+<script>
+// Unicode Character Database names and combining classes, U+0300–U+036F.
+const COMBINING_MARKS = [
+  ["0300", "Grave accent", "above", true],
+  ["0301", "Acute accent", "above", true],
+  ["0302", "Circumflex accent", "above", true],
+  ["0303", "Tilde", "above", true],
+  ["0304", "Macron", "above", true],
+  ["0305", "Overline", "above", false],
+  ["0306", "Breve", "above", true],
+  ["0307", "Dot above", "above", true],
+  ["0308", "Diaeresis", "above", true],
+  ["0309", "Hook above", "above", false],
+  ["030A", "Ring above", "above", true],
+  ["030B", "Double acute accent", "above", true],
+  ["030C", "Caron", "above", true],
+  ["030D", "Vertical line above", "above", false],
+  ["030E", "Double vertical line above", "above", false],
+  ["030F", "Double grave accent", "above", false],
+  ["0310", "Candrabindu", "above", false],
+  ["0311", "Inverted breve", "above", false],
+  ["0312", "Turned comma above", "above", false],
+  ["0313", "Comma above", "above", false],
+  ["0314", "Reversed comma above", "above", false],
+  ["0315", "Comma above right", "above", false],
+  ["0316", "Grave accent below", "below", true],
+  ["0317", "Acute accent below", "below", true],
+  ["0318", "Left tack below", "below", true],
+  ["0319", "Right tack below", "below", true],
+  ["031A", "Left angle above", "above", false],
+  ["031B", "Horn", "above", false],
+  ["031C", "Left half ring below", "below", true],
+  ["031D", "Up tack below", "below", true],
+  ["031E", "Down tack below", "below", true],
+  ["031F", "Plus sign below", "below", true],
+  ["0320", "Minus sign below", "below", false],
+  ["0321", "Palatalized hook below", "below", false],
+  ["0322", "Retroflex hook below", "below", false],
+  ["0323", "Dot below", "below", true],
+  ["0324", "Diaeresis below", "below", true],
+  ["0325", "Ring below", "below", true],
+  ["0326", "Comma below", "below", false],
+  ["0327", "Cedilla", "below", false],
+  ["0328", "Ogonek", "below", false],
+  ["0329", "Vertical line below", "below", true],
+  ["032A", "Bridge below", "below", false],
+  ["032B", "Inverted double arch below", "below", false],
+  ["032C", "Caron below", "below", false],
+  ["032D", "Circumflex accent below", "below", false],
+  ["032E", "Breve below", "below", false],
+  ["032F", "Inverted breve below", "below", false],
+  ["0330", "Tilde below", "below", false],
+  ["0331", "Macron below", "below", false],
+  ["0332", "Low line", "below", false],
+  ["0333", "Double low line", "below", false],
+  ["0334", "Tilde overlay", "across", false],
+  ["0335", "Short stroke overlay", "across", false],
+  ["0336", "Long stroke overlay", "across", false],
+  ["0337", "Short solidus overlay", "across", false],
+  ["0338", "Long solidus overlay", "across", false],
+  ["0339", "Right half ring below", "below", false],
+  ["033A", "Inverted bridge below", "below", false],
+  ["033B", "Square below", "below", false],
+  ["033C", "Seagull below", "below", false],
+  ["033D", "X above", "above", false],
+  ["033E", "Vertical tilde", "above", false],
+  ["033F", "Double overline", "above", false],
+  ["0340", "Grave tone mark", "above", false],
+  ["0341", "Acute tone mark", "above", false],
+  ["0342", "Greek perispomeni", "above", true],
+  ["0343", "Greek koronis", "above", false],
+  ["0344", "Greek dialytika tonos", "above", false],
+  ["0345", "Greek ypogegrammeni", "below", false],
+  ["0346", "Bridge above", "above", false],
+  ["0347", "Equals sign below", "below", false],
+  ["0348", "Double vertical line below", "below", false],
+  ["0349", "Left angle below", "below", false],
+  ["034A", "Not tilde above", "above", false],
+  ["034B", "Homothetic above", "above", false],
+  ["034C", "Almost equal to above", "above", false],
+  ["034D", "Left right arrow below", "below", false],
+  ["034E", "Upwards arrow below", "below", false],
+  ["034F", "Grapheme joiner", "invisible", false],
+  ["0350", "Right arrowhead above", "above", false],
+  ["0351", "Left half ring above", "above", false],
+  ["0352", "Fermata", "above", false],
+  ["0353", "X below", "below", false],
+  ["0354", "Left arrowhead below", "below", false],
+  ["0355", "Right arrowhead below", "below", false],
+  ["0356", "Right arrowhead and up arrowhead below", "below", false],
+  ["0357", "Right half ring above", "above", false],
+  ["0358", "Dot above right", "above", false],
+  ["0359", "Asterisk below", "below", false],
+  ["035A", "Double ring below", "below", false],
+  ["035B", "Zigzag above", "above", false],
+  ["035C", "Double breve below", "bridge", false],
+  ["035D", "Double breve", "bridge", false],
+  ["035E", "Double macron", "bridge", false],
+  ["035F", "Double macron below", "bridge", false],
+  ["0360", "Double tilde", "bridge", false],
+  ["0361", "Double inverted breve", "bridge", false],
+  ["0362", "Double rightwards arrow below", "bridge", false],
+  ["0363", "Latin small letter a", "above", false],
+  ["0364", "Latin small letter e", "above", false],
+  ["0365", "Latin small letter i", "above", false],
+  ["0366", "Latin small letter o", "above", false],
+  ["0367", "Latin small letter u", "above", false],
+  ["0368", "Latin small letter c", "above", false],
+  ["0369", "Latin small letter d", "above", false],
+  ["036A", "Latin small letter h", "above", false],
+  ["036B", "Latin small letter m", "above", false],
+  ["036C", "Latin small letter r", "above", false],
+  ["036D", "Latin small letter t", "above", false],
+  ["036E", "Latin small letter v", "above", false],
+  ["036F", "Latin small letter x", "above", false],
+];
+(() => {
+  'use strict';
+
+  const decorator = document.getElementById('characterDecorator');
+  const $ = id => document.getElementById('decorate-' + id);
+  const cellGrid = $('cellGrid');
+  const nameInput = $('nameInput');
+  const baseInput = $('baseInput');
+  const markTable = $('markTable');
+  const markStack = $('markStack');
+  const output = $('output');
+  const copyField = $('copyField');
+  const copyStatus = $('copyStatus');
+  const useInput = $('useInput');
+  const maxRows = Number($('sceneRows').max);
+  const maxColumns = Number($('sceneCols').max);
+  const dottedCircle = '\u25cc';
+  const asciiText = /^[\x20-\x7e]*$/u;
+  const makeCell = (base = ' ') => ({ base, marks: [] });
+  const marks = COMBINING_MARKS.map(([code, name, position, tower]) => ({
+    code, name, position, tower,
+    character: String.fromCodePoint(parseInt(code, 16)),
+    label: 'Combining ' + name.toLowerCase(),
+  }));
+  const marksByCode = new Map(marks.map(mark => [mark.code, mark]));
+  const marksByCharacter = new Map(marks.map(mark => [mark.character, mark]));
+  const positionLabels = {
+    above: 'Above', below: 'Below', across: 'Across', bridge: 'Spans two cells', invisible: 'Invisible',
+  };
+
+  const name = { cells: [], row: 0, column: 0 };
+  for (const character of decorator.dataset.sample) {
+    if (asciiText.test(character)) name.cells.push(makeCell(character));
+    else name.cells.at(-1).marks.push(marksByCharacter.get(character));
+  }
+  nameInput.value = name.cells.map(cell => cell.base).join('');
+  // Keep the full canvas so a resize can reveal cells that were cropped.
+  const scene = {
+    cells: Array.from({ length: maxRows }, () => Array.from({ length: maxColumns }, () => makeCell())),
+    rowCount: Number($('sceneRows').value),
+    columnCount: Number($('sceneCols').value),
+    row: 0,
+    column: 0,
+  };
+  let mode = 'name';
+  let scope = 'tower';
+  let cellButtons = [];
+
+  const editor = () => mode === 'name' ? name : scene;
+  const rows = () => mode === 'name' ? [name.cells] : scene.cells
+    .slice(0, scene.rowCount).map(row => row.slice(0, scene.columnCount));
+  const selectedCell = () => mode === 'name' ? name.cells[name.column] : scene.cells[scene.row][scene.column];
+  const markText = cell => cell.marks.map(mark => mark.character).join('');
+  const serializeCell = cell => cell.base + markText(cell);
+  const nameText = () => name.cells.map(cell => cell.base).join('');
+
+  function paintGlyph(target, base, decoration) {
+    if (base !== ' ') {
+      target.textContent = base + decoration;
+      return;
+    }
+    // A single inline run keeps the marks anchored while only the guide changes color.
+    const sample = document.createElement('span');
+    const guide = document.createElement('span');
+    guide.className = 'dotted-guide';
+    guide.textContent = dottedCircle;
+    sample.append(guide, decoration);
+    target.replaceChildren(sample);
+  }
+
+  function renderOutput() {
+    const text = rows().map(row => row.map(serializeCell).join('')).join('\n');
+    output.textContent = text;
+    output.classList.toggle('is-scene', mode === 'scene');
+    $('sceneCopyHint').hidden = mode !== 'scene';
+    $('copyOutput').disabled = text.length === 0;
+    useInput.disabled = text.length === 0;
+    copyField.hidden = true;
+    copyField.value = '';
+    copyStatus.textContent = '';
+  }
+
+  function paintCell(button, cell) {
+    const row = Number(button.dataset.row);
+    const column = Number(button.dataset.column);
+    const position = mode === 'name' ? `Character ${column + 1}` : `Row ${row + 1}, column ${column + 1}`;
+    const base = cell.base === ' ' ? 'Space' : cell.base;
+    const count = cell.marks.length;
+    const description = `${position}, ${base}${count ? `, ${count} ${count === 1 ? 'mark' : 'marks'}` : ''}`;
+    button.setAttribute('aria-label', description);
+    button.title = description;
+    const preview = button.firstElementChild;
+    const empty = cell.base === ' ' && count === 0;
+    preview.classList.toggle('cell-space', empty);
+    if (empty) preview.textContent = '·';
+    else paintGlyph(preview, cell.base, markText(cell));
+  }
+
+  function setCellPressed(button, pressed) {
+    button.tabIndex = pressed ? 0 : -1;
+    button.setAttribute('aria-pressed', String(pressed));
+  }
+
+  function renderCells() {
+    const current = editor();
+    cellGrid.classList.toggle('name-grid', mode === 'name');
+    cellGrid.classList.toggle('scene-grid', mode === 'scene');
+    cellGrid.style.setProperty('--columns', String(scene.columnCount));
+    cellGrid.setAttribute('aria-label', mode === 'name' ? 'Characters in name' : 'Scene grid');
+    cellButtons = rows().map((cells, row) => cells.map((cell, column) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'cell';
+      button.dataset.row = String(row);
+      button.dataset.column = String(column);
+      const preview = document.createElement('span');
+      preview.className = 'cell-glyph';
+      preview.setAttribute('aria-hidden', 'true');
+      button.append(preview);
+      paintCell(button, cell);
+      setCellPressed(button, row === current.row && column === current.column);
+      return button;
+    }));
+    cellGrid.replaceChildren(...cellButtons.flat());
+  }
+
+  function stackButton(action, label, index, mark, disabled) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quiet';
+    button.textContent = label;
+    button.dataset.action = action;
+    button.dataset.index = String(index);
+    button.setAttribute('aria-label', `${label} ${mark.label} ${index + 1}`);
+    button.disabled = disabled;
+    return button;
+  }
+
+  function paintStack(stack) {
+    markStack.replaceChildren(...stack.map((mark, index) => {
+      const item = document.createElement('li');
+      const markLabel = document.createElement('div');
+      markLabel.className = 'stack-mark';
+      const glyph = document.createElement('span');
+      glyph.className = 'stack-glyph';
+      glyph.setAttribute('aria-hidden', 'true');
+      paintGlyph(glyph, ' ', mark.character);
+      const description = document.createElement('span');
+      description.textContent = `${mark.name} · U+${mark.code}`;
+      markLabel.append(glyph, description);
+      const actions = document.createElement('div');
+      actions.className = 'stack-actions';
+      actions.append(
+        stackButton('earlier', 'Earlier', index, mark, index === 0),
+        stackButton('later', 'Later', index, mark, index === stack.length - 1),
+        stackButton('remove', 'Remove', index, mark, false)
+      );
+      item.append(markLabel, actions);
+      return item;
+    }));
+    $('emptyStack').hidden = stack.length > 0;
+    $('clearMarks').disabled = stack.length === 0;
+  }
+
+  function renderInspector() {
+    const cell = selectedCell();
+    $('inspector').hidden = !cell;
+    if (!cell) return;
+    const { row, column } = editor();
+    $('selectionLabel').textContent = mode === 'name' ? `Character ${column + 1} of ${name.cells.length}` : `Row ${row + 1} · Column ${column + 1}`;
+    paintGlyph($('selectedPreview'), cell.base, markText(cell));
+    baseInput.value = cell.base === ' ' ? '' : cell.base;
+    $('baseCode').textContent = 'U+' + cell.base.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0');
+    $('baseError').textContent = '';
+    paintStack(cell.marks);
+  }
+
+  function selectCell(row, column) {
+    const current = editor();
+    setCellPressed(cellButtons[current.row][current.column], false);
+    current.row = row;
+    current.column = column;
+    const button = cellButtons[row][column];
+    setCellPressed(button, true);
+    renderInspector();
+    button.focus();
+  }
+
+  function updateAfterCellEdit() {
+    const { row, column } = editor();
+    paintCell(cellButtons[row][column], selectedCell());
+    renderInspector();
+    renderOutput();
+  }
+
+  function renderWorkspace() {
+    const sceneMode = mode === 'scene';
+    $('nameTools').hidden = sceneMode;
+    $('sceneTools').hidden = !sceneMode;
+    $('editorTitle').textContent = sceneMode ? 'Scene grid' : 'Name';
+    $('cellHint').textContent = sceneMode ? 'Pick a blank cell or move with the arrow keys.' :
+      name.cells.length ? 'Pick a character to decorate.' : 'Type a character to start.';
+    renderCells();
+    renderInspector();
+    renderOutput();
+    for (const button of markTable.querySelectorAll('button')) button.disabled = !selectedCell();
+  }
+
+  function markDescription(mark) {
+    return `${mark.label} · U+${mark.code} · ${positionLabels[mark.position]}`;
+  }
+
+  function renderMarkTable() {
+    const search = $('markSearch').value.trim().toLowerCase().replace(/^u\+/u, '');
+    const position = $('markPosition').value;
+    const shown = marks.filter(mark => (scope === 'all' || mark.tower) &&
+      (position === 'all' || mark.position === position) &&
+      (!search || mark.label.includes(search) || mark.code.toLowerCase().includes(search) || mark.character === search));
+    const available = Boolean(selectedCell());
+    markTable.replaceChildren(...shown.map(mark => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mark-tile';
+      button.dataset.code = mark.code;
+      button.disabled = !available;
+      button.setAttribute('aria-label', `Add ${mark.label}, U+${mark.code}`);
+      button.title = markDescription(mark);
+      const glyph = document.createElement('span');
+      glyph.className = 'mark-glyph';
+      glyph.setAttribute('aria-hidden', 'true');
+      paintGlyph(glyph, ' ', mark.character);
+      const code = document.createElement('span');
+      code.className = 'code';
+      code.textContent = 'U+' + mark.code;
+      button.append(glyph, code);
+      button.addEventListener('pointerenter', () => { $('markDetail').textContent = markDescription(mark); });
+      button.addEventListener('focus', () => { $('markDetail').textContent = markDescription(mark); });
+      return button;
+    }));
+    $('markCount').textContent = `${shown.length} ${shown.length === 1 ? 'mark' : 'marks'}`;
+    $('noMarks').hidden = shown.length > 0;
+    $('markDetail').textContent = 'Choose a mark to add it to the selected character.';
+  }
+
+  nameInput.addEventListener('input', () => {
+    const text = nameInput.value;
+    if (!asciiText.test(text)) {
+      nameInput.value = nameText();
+      $('nameError').textContent = 'Use ASCII base characters and add accents from the mark table.';
+      return;
+    }
+    $('nameError').textContent = '';
+    const selected = name.cells[name.column];
+    let start = 0;
+    let oldEnd = name.cells.length;
+    let newEnd = text.length;
+    while (start < oldEnd && start < newEnd && name.cells[start].base === text[start]) start += 1;
+    while (oldEnd > start && newEnd > start && name.cells[oldEnd - 1].base === text[newEnd - 1]) {
+      oldEnd -= 1;
+      newEnd -= 1;
+    }
+    const fresh = Array.from(text.slice(start, newEnd), makeCell);
+    name.cells = [...name.cells.slice(0, start), ...fresh, ...name.cells.slice(oldEnd)];
+    const position = name.cells.indexOf(selected);
+    name.column = position < 0 ? Math.max(0, Math.min(name.column, name.cells.length - 1)) : position;
+    renderWorkspace();
+  });
+
+  baseInput.addEventListener('focus', () => baseInput.select());
+  baseInput.addEventListener('input', () => {
+    const cell = selectedCell();
+    const base = baseInput.value || ' ';
+    if (base.length !== 1 || !asciiText.test(base)) {
+      baseInput.value = cell.base === ' ' ? '' : cell.base;
+      $('baseError').textContent = 'Choose one ASCII character.';
+      return;
+    }
+    cell.base = base;
+    if (mode === 'name') nameInput.value = nameText();
+    updateAfterCellEdit();
+  });
+
+  const modeButtons = decorator.querySelectorAll('[data-mode]');
+  for (const button of modeButtons) {
+    button.addEventListener('click', () => {
+      mode = button.dataset.mode;
+      for (const option of modeButtons) option.setAttribute('aria-pressed', String(option === button));
+      renderWorkspace();
+    });
+  }
+
+  $('sceneTools').addEventListener('submit', event => {
+    event.preventDefault();
+    const rowCount = $('sceneRows').valueAsNumber;
+    const columnCount = $('sceneCols').valueAsNumber;
+    if (!Number.isInteger(rowCount) || rowCount < 1 || rowCount > maxRows ||
+        !Number.isInteger(columnCount) || columnCount < 1 || columnCount > maxColumns) return;
+    scene.rowCount = rowCount;
+    scene.columnCount = columnCount;
+    scene.row = Math.min(scene.row, rowCount - 1);
+    scene.column = Math.min(scene.column, columnCount - 1);
+    renderWorkspace();
+  });
+
+  cellGrid.addEventListener('click', event => {
+    const button = event.target.closest('.cell');
+    if (button) selectCell(Number(button.dataset.row), Number(button.dataset.column));
+  });
+  const directions = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+  cellGrid.addEventListener('keydown', event => {
+    if (!Object.hasOwn(directions, event.key)) return;
+    const [dy, dx] = directions[event.key];
+    const current = editor();
+    if (mode === 'name' && dy) return;
+    event.preventDefault();
+    const row = Math.max(0, Math.min(cellButtons.length - 1, current.row + dy));
+    const column = Math.max(0, Math.min(cellButtons[row].length - 1, current.column + dx));
+    selectCell(row, column);
+  });
+
+  const scopeButtons = decorator.querySelectorAll('[data-scope]');
+  for (const button of scopeButtons) {
+    button.addEventListener('click', () => {
+      scope = button.dataset.scope;
+      for (const option of scopeButtons) option.setAttribute('aria-pressed', String(option === button));
+      renderMarkTable();
+    });
+  }
+  $('markSearch').addEventListener('input', renderMarkTable);
+  $('markPosition').addEventListener('change', renderMarkTable);
+  markTable.addEventListener('click', event => {
+    const button = event.target.closest('button[data-code]');
+    const cell = selectedCell();
+    if (!button || !cell) return;
+    const mark = marksByCode.get(button.dataset.code);
+    cell.marks.push(mark);
+    $('markDetail').textContent = markDescription(mark);
+    updateAfterCellEdit();
+  });
+
+  markStack.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const stack = selectedCell().marks;
+    const index = Number(button.dataset.index);
+    const action = button.dataset.action;
+    const next = action === 'earlier' ? index - 1 : action === 'later' ? index + 1 : index;
+    if (action === 'remove') stack.splice(index, 1);
+    else [stack[index], stack[next]] = [stack[next], stack[index]];
+    updateAfterCellEdit();
+    const focusIndex = Math.min(next, stack.length - 1);
+    const focusButton = markStack.querySelector(`[data-index="${focusIndex}"][data-action="${action}"]:not(:disabled)`) ||
+      markStack.querySelector(`[data-index="${focusIndex}"][data-action="remove"]`) || cellButtons[editor().row][editor().column];
+    focusButton.focus();
+  });
+  $('clearMarks').addEventListener('click', () => {
+    selectedCell().marks = [];
+    updateAfterCellEdit();
+    cellButtons[editor().row][editor().column].focus();
+  });
+
+  useInput.addEventListener('click', () => {
+    KuruWordMangle.loadText(output.textContent, 'Decorator text loaded. Press Glitch It to apply your stack.');
+  });
+
+  $('copyOutput').addEventListener('click', async () => {
+    const text = output.textContent;
+    copyField.value = text;
+    copyField.hidden = true;
+    const message = await KuruFiles.copy(copyField, () => {
+      if (text === output.textContent) copyField.hidden = false;
+    });
+    if (text === output.textContent) copyStatus.textContent = message;
+  });
+
+  renderWorkspace();
+  renderMarkTable();
 })();
 </script>
 <script>
