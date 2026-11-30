@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0P7wAGdsTHgQu9onHMRZlvtcnW4/Mp4u8RJ3o4JJMg=' 'sha256-p5YmTfy5lJaB4mHCoc9Ahm0N3nTXGoPTHoab/TOK2h8=' 'sha256-Djjn/AJnWyHhgiYlZQmssA9uRccN09WdHAWmA+Y84+0=' 'sha256-aRC4lWI8KNgCUbRnsHMbC1W1dsNJLEQA2kCOW2+eJXI=' 'sha256-dMsQ5QTQ15T89fCI8BIEZ6JeP9nat0kgZofd2+EYVko=' 'sha256-pDlm3hfjtWVryNwWZkxbxjvqpYC8MXzqhU0myB+knw0=' 'sha256-aqxCTmK7AGkWuNy6QNOuFjg9vJx5tv57KC3qB8+X8J0=' 'sha256-B4Lg73SkYiU+ltf1kDlCtUS6I+NKyxPTX8jUVue1R+w='; style-src 'sha256-36mW7KaxCwZDCU6yvFGlLtY4RY0XYos9OvFeQcfoZ1M='; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V0P7wAGdsTHgQu9onHMRZlvtcnW4/Mp4u8RJ3o4JJMg=' 'sha256-p5YmTfy5lJaB4mHCoc9Ahm0N3nTXGoPTHoab/TOK2h8=' 'sha256-0wGtM/StfLBakIrJi6Xp09X8lF/ObzXoBpYzSat578E=' 'sha256-aRC4lWI8KNgCUbRnsHMbC1W1dsNJLEQA2kCOW2+eJXI=' 'sha256-dMsQ5QTQ15T89fCI8BIEZ6JeP9nat0kgZofd2+EYVko=' 'sha256-+rG4LrP0FW/chruQtaTa5WerRPCsay2/bzS2vpcKAzQ=' 'sha256-RteGA4vYjuNAEmItgoJkKd5nFd9V0LMFgwSjdFsA3oQ=' 'sha256-oUmPgPpBF32mjpoLzvWRmejZb/egFDuww4/z/n8hp8Y='; style-src 'sha256-/lT/c5ke+f/Q67Ey5Ff7KndEp6tsJ3wND237KPfu5oA='; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>glitchKIT::</title>
   <style>
     :root{--bg:#08070d;--panel:#12101a;--ink:#f5f1ff;--muted:#958da8;--hot:#ff2aa1;--cyan:#49f6ff;--acid:#c6ff37;--line:#2c263b}
@@ -122,6 +122,7 @@
     #paintCanvas{display:block;width:100%;height:auto;max-height:none;border:0;border-radius:8px;outline:1px solid var(--line);background:#05070a;image-rendering:auto;touch-action:none;cursor:crosshair}
     #paintCanvas:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
     .paint-actions{margin-bottom:4px}
+    #paintAscii{white-space:pre;overflow:auto;min-height:9em;font:inherit;line-height:1.08}
     #paintStatus{margin:4px 0}
     @media(max-width:700px){.word-search-game,.paint-layout{grid-template-columns:minmax(0,1fr)}.paint-tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));align-items:center}}
     @media(max-width:520px){.sauce-rack,.layer-card{padding-inline:8px}.rack-controls label,.placement-controls label{flex-wrap:wrap}.rack-controls button{padding:7px 9px}.layer-card legend::before{width:23px}}
@@ -477,6 +478,7 @@ unknown potato in a hat</textarea>
             <button type="button" id="decorate-useInput" class="quiet">Use as Known Input</button>
             <button type="button" id="decorate-copySceneImage" class="quiet" hidden>Copy as image</button>
             <button type="button" id="decorate-wreckScene" class="quiet" hidden>Send to Pixel Wrecker</button>
+            <a id="decorate-wallDraft" class="decorator-link" target="_blank" rel="noopener noreferrer" hidden>Draft on textWALL</a>
             <button type="button" id="decorate-copyOutput" class="acid">Copy text</button>
           </div>
         </div>
@@ -586,7 +588,17 @@ unknown potato in a hat</textarea>
           <canvas id="paintCanvas" width="900" height="600" tabindex="0" aria-label="Wobble Wave paint canvas"></canvas>
           <div class="controls paint-actions">
             <button type="button" id="paintToPixel" class="primary">SEND COPY TO PIXEL WRECKER</button>
+            <button type="button" id="paintToAscii">CONVERT TO ASCII</button>
             <button type="button" id="paintSave">SAVE DRAWING PNG</button>
+          </div>
+          <div id="paintAsciiPanel" hidden>
+            <label for="paintAscii">ASCII DRAWING</label>
+            <textarea id="paintAscii" rows="12" wrap="off" readonly spellcheck="false"></textarea>
+            <div class="controls">
+              <button type="button" id="copyPaintAscii">COPY ASCII</button>
+              <button type="button" id="usePaintAscii">USE AS KNOWN INPUT</button>
+              <a id="paintWallDraft" class="decorator-link" target="_blank" rel="noopener noreferrer" hidden>DRAFT ON TEXTWALL</a>
+            </div>
           </div>
           <p id="paintStatus" class="tiny" role="status"></p>
         </div>
@@ -634,6 +646,7 @@ unknown potato in a hat</textarea>
         <button id="imageCompare" aria-pressed="false" disabled>SHOW ORIGINAL</button>
         <button id="imageReset">RESET IMAGE</button>
         <button id="savePng">SAVE PNG</button>
+        <button id="pixelToPaint" type="button" disabled>SEND TO PAINT</button>
         <a id="pngDownload" class="pixel-download" download="glitchKIT-pixels.png" hidden>Download last PNG</a>
       </div>
       <canvas id="canvas" width="900" height="450" role="img" aria-label="Pixel effects preview"></canvas>
@@ -1426,7 +1439,13 @@ const KuruFiles = (() => {
     return 'Image clipboard unavailable. PNG download started.';
   }
 
-  return { download, copy, copyPicture };
+  function wallDraft(text) {
+    return text.trim() && [...text].length <= 1800
+      ? 'https://textwall-rpg.mozzzz.chatgpt.site/#scene=' + encodeURIComponent(text)
+      : '';
+  }
+
+  return { download, copy, copyPicture, wallDraft };
 })();
 const KuruWordMangle = (() => {
   const $ = id => document.getElementById(id);
@@ -3808,6 +3827,7 @@ const KuruScenePreview = (() => {
   const sceneCanvas = $('sceneCanvas');
   const copySceneImage = $('copySceneImage');
   const wreckScene = $('wreckScene');
+  const wallDraft = $('wallDraft');
   const copyField = $('copyField');
   const copyStatus = $('copyStatus');
   const useInput = $('useInput');
@@ -3919,6 +3939,11 @@ const KuruScenePreview = (() => {
     scenePreview.hidden = !previewReady;
     copySceneImage.hidden = !previewReady;
     if (wreckScene) wreckScene.hidden = !previewReady;
+    if (wallDraft) {
+      const href = sceneMode ? KuruFiles.wallDraft(text) : '';
+      wallDraft.hidden = !href;
+      if (href) wallDraft.href = href;
+    }
     $('sceneCopyHint').hidden = !previewReady;
     $('copyOutput').disabled = text.length === 0;
     if (useInput) useInput.disabled = text.length === 0;
@@ -4370,7 +4395,7 @@ const KuruScenePreview = (() => {
 </script>
 <script>
 // Wobble Wave from Bullshit Telephone World, with a separate canvas and stroke history.
-(() => {
+const KuruPaint = (() => {
   const $ = id => document.getElementById(id);
   const canvas = $('paintCanvas');
   const context = canvas.getContext('2d', { willReadFrequently: true });
@@ -4411,6 +4436,35 @@ const KuruScenePreview = (() => {
   function wipe() {
     context.fillStyle = background;
     context.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function useCanvas(picture) {
+    const scale = Math.min(canvas.width / picture.width, canvas.height / picture.height);
+    const width = picture.width * scale;
+    const height = picture.height * scale;
+    stroke = null;
+    remember();
+    wipe();
+    context.drawImage(picture, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+    status.textContent = 'Pixel Wrecker image copied into Paint. Undo restores the previous drawing.';
+    $('paintTitle').focus();
+  }
+
+  function asAscii() {
+    const sample = document.createElement('canvas');
+    sample.width = 72;
+    sample.height = Math.max(1, Math.round(sample.width * canvas.height / canvas.width / 2));
+    const preview = sample.getContext('2d', { willReadFrequently: true });
+    preview.drawImage(canvas, 0, 0, sample.width, sample.height);
+    const { data } = preview.getImageData(0, 0, sample.width, sample.height);
+    const ramp = ' .:-=+*#%@';
+    const rows = Array.from({ length: sample.height }, () => '');
+    for (let pixel = 0; pixel < data.length / 4; pixel += 1) {
+      const channel = pixel * 4;
+      const light = (data[channel] * 0.2126 + data[channel + 1] * 0.7152 + data[channel + 2] * 0.0722) * data[channel + 3] / 255;
+      rows[Math.floor(pixel / sample.width)] += ramp[Math.round(light * (ramp.length - 1) / 255)];
+    }
+    return rows.join('\n');
   }
 
   function point(event) {
@@ -4606,6 +4660,21 @@ const KuruScenePreview = (() => {
     }
     status.textContent = 'Random marks added.';
   });
+  $('paintToAscii').addEventListener('click', () => {
+    const drawing = asAscii();
+    $('paintAscii').value = drawing;
+    const href = KuruFiles.wallDraft(drawing);
+    $('paintWallDraft').hidden = !href;
+    if (href) $('paintWallDraft').href = href;
+    $('paintAsciiPanel').hidden = false;
+    status.textContent = 'ASCII drawing ready to copy.';
+  });
+  $('copyPaintAscii').addEventListener('click', async () => {
+    status.textContent = await KuruFiles.copy($('paintAscii'));
+  });
+  $('usePaintAscii').addEventListener('click', () => {
+    KuruWordMangle.loadText($('paintAscii').value, 'ASCII drawing loaded. Press Glitch It to apply your stack.');
+  });
   $('paintSave').addEventListener('click', () => {
     canvas.toBlob(blob => {
       if (blob) KuruFiles.download(blob, 'glitchKIT-paint.png');
@@ -4620,6 +4689,7 @@ const KuruScenePreview = (() => {
   });
   setInk(ink.value);
   wipe();
+  return { useCanvas };
 })();
 </script>
 <script>
@@ -4892,6 +4962,7 @@ const KuruPixelWrecker = (() => {
     originalPixels = imgData();
     $('#optics').disabled = false;
     imageCompare.disabled = false;
+    $('#pixelToPaint').disabled = false;
     resetImage();
     pixelStatus.textContent = message;
   }
@@ -4905,6 +4976,19 @@ const KuruPixelWrecker = (() => {
 
   $('#paintToPixel').addEventListener('click', () => {
     useCanvas($('#paintCanvas'), 'Drawing copied. Pick a pixel effect.');
+  });
+  $('#pixelToPaint').addEventListener('click', () => {
+    if (!originalPixels) return;
+    if (previewFrame !== null) renderOptics();
+    if (!comparisonPixels) {
+      KuruPaint.useCanvas(canvas);
+      return;
+    }
+    const edited = document.createElement('canvas');
+    edited.width = canvas.width;
+    edited.height = canvas.height;
+    edited.getContext('2d').putImageData(comparisonPixels, 0, 0);
+    KuruPaint.useCanvas(edited);
   });
 
   opticalEffect.addEventListener('change', queueOpticalPreview);
